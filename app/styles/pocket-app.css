@@ -5,7 +5,7 @@
   font-display: swap;
   src: url('/fonts/Kalam-Bold.ttf') format('truetype');
 }
-/* Domino notebook shell: only content panels scroll; fixed chrome stays outside them. */
+/* Domino notebook shell: document flow keeps fixed chrome outside the panels. */
 html:has(.pocket-app),
 body:has(.pocket-app) {
   min-height: 100%;
@@ -19,6 +19,8 @@ body:has(.pocket-app) {
   --app-rule: var(--dm-border);
   --pocket-safe-top: env(safe-area-inset-top, 0px);
   --pocket-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --pocket-safe-left: env(safe-area-inset-left, 0px);
+  --pocket-safe-right: env(safe-area-inset-right, 0px);
   --pocket-nav-height: calc(66px + var(--pocket-safe-bottom));
   color: var(--app-ink);
   min-height: 100svh;
@@ -149,6 +151,9 @@ body:has(.pocket-app) {
   inset: 0 0 auto;
   border-top: 1px solid var(--app-rule);
   opacity: 0.7;
+}
+.pocket-nav-caption {
+  display: none;
 }
 .pocket-app .pocket-nav .dm-nav-trail {
   --dm-nav-surface: color-mix(in srgb, var(--app-accent) 8%, transparent);
@@ -372,4 +377,238 @@ html:not([data-weather-theme='light']) .weather-journal:not([data-theme]) {
     100dvh - var(--pocket-chrome-height, 60px) - var(--pocket-nav-height)
   );
   container: city-weather / size;
+}
+
+/* An unfolded notebook uses its width, instead of spending height on a tab bar. */
+@media (min-width: 800px) {
+  .weather-journal.pocket-app {
+    --pocket-rail-width: calc(88px + var(--pocket-safe-right));
+    --pocket-nav-height: 0px;
+    padding-right: var(--pocket-rail-width);
+  }
+  .weather-journal .pocket-frame {
+    --pocket-gutter: max(24px, var(--pocket-safe-left));
+    --pocket-gutter-end: 24px;
+    max-width: 1340px;
+    padding-bottom: max(16px, var(--pocket-safe-bottom));
+  }
+  .weather-journal .pocket-header {
+    min-height: calc(66px + var(--pocket-safe-top));
+    padding-block: calc(11px + var(--pocket-safe-top)) 11px;
+  }
+  .weather-journal .pocket-nav {
+    inset: 0 0 0 auto;
+    width: var(--pocket-rail-width);
+    height: 100dvh;
+    min-height: 0;
+    padding: calc(16px + var(--pocket-safe-top))
+      calc(8px + var(--pocket-safe-right)) calc(7px + var(--pocket-safe-bottom))
+      8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .weather-journal .pocket-nav::before {
+    inset: 0 auto 0 0;
+    border-top: 0;
+    border-left: 1px solid var(--app-rule);
+  }
+  .weather-journal .pocket-nav-caption {
+    display: block;
+    position: absolute;
+    top: calc(24px + var(--pocket-safe-top));
+    left: 0;
+    right: var(--pocket-safe-right);
+    color: var(--app-accent);
+    text-align: center;
+    font: 20px/1.2 var(--dm-font-hand);
+  }
+  .weather-journal .pocket-nav > .dm-nav-trail-host {
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    gap: 12px;
+  }
+  .weather-journal .pocket-nav button {
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+    padding: 8px 4px;
+    gap: 5px;
+  }
+  .weather-journal .pocket-nav button > span {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+  .weather-journal .pocket-nav svg {
+    width: 22px;
+    height: 22px;
+  }
+  .weather-journal .pocket-body {
+    height: calc(
+      100dvh - var(--pocket-chrome-height, 66px) -
+        max(16px, var(--pocket-safe-bottom))
+    );
+  }
+  .weather-journal .weather-now-panel:not([hidden]) {
+    display: grid;
+    /* Leave the middle of the open phone between pages, clear of row controls. */
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 4vw, 64px);
+    padding-top: 16px;
+  }
+  .weather-journal .weather-today-page {
+    height: max(
+      400px,
+      calc(
+        100dvh - var(--pocket-chrome-height, 66px) - 16px -
+          max(16px, var(--pocket-safe-bottom))
+      )
+    );
+  }
+  .weather-journal .weather-today-page .weather-now {
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+    padding: 0;
+  }
+  .weather-journal .weather-scroll-cue {
+    display: none;
+  }
+  .weather-journal .weather-art-space {
+    flex: 1;
+    width: 100%;
+    min-height: 64px;
+    height: auto;
+  }
+  .weather-journal .weather-now .sky-drawing {
+    max-height: 300px;
+  }
+  .weather-journal .weather-reading {
+    padding: 0 4px 5px;
+  }
+  .weather-journal .weather-reading .current-temperature {
+    font-size: clamp(88px, 16dvh, 136px);
+    line-height: 0.9;
+    margin-bottom: 0;
+  }
+  .weather-journal .weather-reading .current-condition {
+    font-size: 28px;
+    margin-block: 2px 4px !important;
+  }
+  .weather-journal .weather-reading .feels-like {
+    font-size: 20px;
+  }
+  .weather-journal .weather-quick-look {
+    min-height: 44px;
+    padding: 0;
+    gap: 4px;
+  }
+  .weather-journal .weather-quick-look button {
+    font-size: 22px;
+    gap: 4px;
+  }
+  .weather-journal .weather-sun-note {
+    font-size: 18px;
+  }
+  .weather-journal .forecast-glance {
+    margin-top: 4px;
+  }
+  .weather-journal .forecast-glance-tools {
+    height: 40px;
+  }
+  .weather-journal .forecast-glance-title {
+    color: var(--accent);
+    font: 22px/1.2 var(--dm-font-hand);
+    margin: 0;
+  }
+  .weather-journal .forecast-glance-items button {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 1px 6px;
+  }
+  .weather-journal .forecast-glance-time {
+    font-size: 16px;
+  }
+  .weather-journal .forecast-glance-items .weather-icon {
+    width: 28px;
+    height: 25px;
+    grid-area: auto;
+  }
+  .weather-journal .forecast-glance-items strong {
+    font-size: 25px;
+  }
+  .weather-journal .forecast-glance-items small {
+    font-size: 17px;
+  }
+  .weather-journal .weather-overview-week {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 4px 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .weather-journal .weather-overview-week .section-heading {
+    margin-bottom: 14px;
+  }
+  .weather-journal .weather-overview-week .week-eyebrow {
+    font: 14px/1.3 var(--dm-font-hand);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 2px;
+  }
+  .weather-journal .weather-overview-week .section-heading h2 {
+    font: 32px/1.15 var(--dm-font-hand);
+    letter-spacing: 0;
+  }
+  .weather-journal .weather-overview-week .forecast-day summary {
+    grid-template-columns: 40px 29px 33px 28px minmax(24px, 1fr) 29px 12px;
+    min-height: 44px;
+    gap: 5px;
+    font-size: 22px;
+  }
+  .weather-journal .weather-overview-week .forecast-day summary > strong {
+    font-size: 21px;
+  }
+  .weather-journal .weather-overview-week .weather-icon {
+    width: 29px;
+  }
+  .weather-journal .weather-overview-week .day-rain {
+    font-size: 17px;
+  }
+  .weather-journal .weather-overview-week .week-explore {
+    margin-top: 12px;
+    min-height: 44px;
+    font-size: 20px;
+  }
+  .weather-journal .weather-overview-week .more-days {
+    min-height: 44px;
+    font-size: 18px;
+  }
+  .weather-journal .weather-overview-week .day-detail dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @container city-weather (max-height: 440px) {
+    .weather-journal .weather-art-space {
+      min-height: 52px;
+    }
+    .weather-journal .weather-reading .current-temperature {
+      font-size: 70px;
+    }
+    .weather-journal .weather-reading .current-condition {
+      font-size: 24px;
+    }
+    .weather-journal .weather-reading .feels-like {
+      font-size: 18px;
+    }
+    .weather-journal .forecast-glance-tools {
+      height: 38px;
+    }
+  }
 }

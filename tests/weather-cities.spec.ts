@@ -102,7 +102,12 @@ test.describe('saved city switching', () => {
 
   test('swipes and visible controls wrap between saved cities, with distinct forecasts and persistence', async ({
     page,
+    browserName,
   }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'Playwright exposes native touch-move automation through Chromium CDP; layout and selection are covered separately in WebKit.'
+    );
     await savedCities(page);
     await page.goto('/weather/');
     await expect(page.locator('.current-temperature')).toHaveText('64°');
@@ -137,6 +142,8 @@ test.describe('saved city switching', () => {
   test('a late response from an earlier city never replaces the city selected afterwards', async ({
     page,
   }) => {
+    // This test covers request ordering; native tap-target behavior has separate coverage.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await savedCities(page);
     const delayed = weatherFixture();
     delayed.current.temperature = 10;
@@ -191,7 +198,12 @@ test.describe('saved city switching', () => {
 
   test('short and vertical gestures do not change cities; saving and removing cities keeps the deck usable', async ({
     page,
+    browserName,
   }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'Playwright exposes native touch-move automation through Chromium CDP; layout and selection are covered separately in WebKit.'
+    );
     await savedCities(page, 1);
     await page.goto('/weather/');
     await expect(page.locator('.current-temperature')).toHaveText('64°');
@@ -228,7 +240,12 @@ test.describe('saved city switching', () => {
   for (const delayedTargets of [false, true]) {
     test(`the iPhone native tap layer stays inside the swipe surface and a fresh tap replays once${delayedTargets ? ' before the new touch layer renders' : ''}`, async ({
       page,
+      browserName,
     }) => {
+      test.skip(
+        browserName !== 'chromium',
+        'Playwright exposes native touch-move automation through Chromium CDP; layout and selection are covered separately in WebKit.'
+      );
       await page.addInitScript(() => {
         Object.defineProperty(HTMLInputElement.prototype, 'switch', {
           configurable: true,
@@ -318,6 +335,8 @@ test.describe('saved city switching', () => {
         width: viewport.width,
         height: viewport.height,
       });
+      // Keep pointer overlays out of geometry-only checks; touch targeting is tested above.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await savedCities(page);
       await page.route('**/weather/alerts?*', (route) =>
         route.fulfill({
@@ -352,6 +371,15 @@ test.describe('saved city switching', () => {
             .getBoundingClientRect().bottom,
           bottom: document.querySelector('.pocket-nav')!.getBoundingClientRect()
             .top,
+          navLeft: document
+            .querySelector('.pocket-nav')!
+            .getBoundingClientRect().left,
+          glanceRight: el
+            .querySelector('.forecast-glance')!
+            .getBoundingClientRect().right,
+          todayBottom: el
+            .querySelector('.weather-today-page')!
+            .getBoundingClientRect().bottom,
           parts: Array.from(el.querySelector('.weather-now')!.children).map(
             (part) => ({
               name: part.className,
@@ -359,12 +387,25 @@ test.describe('saved city switching', () => {
             })
           ),
         }));
-      // The overview now continues into the week; today still fits one page.
+      // Narrow screens keep the complete first page; short wide screens can document-scroll.
       expect(layout.content).toBeGreaterThan(layout.height);
-      expect(layout.todayHeight).toBeLessThanOrEqual(layout.height + 1);
-      expect(layout.glanceBottom, JSON.stringify(layout)).toBeLessThanOrEqual(
-        layout.bottom + 1
-      );
+      if (viewport.width >= 800) {
+        await expect(page.locator('.forecast-glance-items button')).toHaveCount(
+          6
+        );
+        expect(layout.glanceRight).toBeLessThanOrEqual(layout.navLeft);
+        expect(layout.glanceBottom, JSON.stringify(layout)).toBeLessThanOrEqual(
+          layout.todayBottom + 1
+        );
+        await expect(
+          page.locator('.forecast-glance-items button').last()
+        ).toBeInViewport({ ratio: 1 });
+      } else {
+        expect(layout.todayHeight).toBeLessThanOrEqual(layout.height + 1);
+        expect(layout.glanceBottom, JSON.stringify(layout)).toBeLessThanOrEqual(
+          layout.bottom + 1
+        );
+      }
       await expect(
         page.getByRole('tab', { name: 'Now', exact: true })
       ).toBeInViewport({ ratio: 1 });

@@ -18,6 +18,7 @@ import {
   SettingsGlyph,
   SketchHome,
   usePocketFrame,
+  useWideWeatherLayout,
 } from '~/components/notebook/PocketChrome';
 import { Button } from '@domlee/ui';
 import MoonDrawing from './MoonDrawing';
@@ -641,6 +642,7 @@ export default function WeatherJournal() {
   >(null);
   const [tab, setTab] = useState<WeatherTab>('now');
   const frame = usePocketFrame();
+  const wide = useWideWeatherLayout();
   const [requested, setSelected] = useState<ForecastSelection | null>(null);
   const selected = useMemo<ForecastSelection | null>(() => {
     if (!requested || !w) return null;
@@ -1079,6 +1081,7 @@ export default function WeatherJournal() {
                       latitude={prefs.place.latitude}
                       selected={selected}
                       onSelect={setSelected}
+                      wide={wide}
                     />
                   </section>
                   <button
@@ -1298,6 +1301,7 @@ export default function WeatherJournal() {
         select={setTab}
         label='Weather navigation'
         prefix='weather'
+        vertical={wide}
       />
       {sheet === 'places' && (
         <Sheet title='Places' close={() => setSheet(null)}>

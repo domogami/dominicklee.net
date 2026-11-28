@@ -73,6 +73,7 @@ export function ForecastStrip({
   latitude,
   selected,
   onSelect,
+  wide = false,
 }: {
   weather: Weather;
   units: Units;
@@ -80,8 +81,11 @@ export function ForecastStrip({
   latitude: number;
   selected: ForecastSelection | null;
   onSelect: (selection: ForecastSelection | null) => void;
+  wide?: boolean;
 }) {
   const [mode, setMode] = useState<'days' | 'hours'>('days');
+  // The unfolded layout already has a full week alongside this page.
+  const displayMode = wide ? 'hours' : mode;
   const [page, setPage] = useState(0);
   const hours = nextHours(w, now);
   const days = nextDays(w, now);
@@ -96,18 +100,22 @@ export function ForecastStrip({
   return (
     <section className='forecast-glance' aria-label='Forecast at a glance'>
       <div className='forecast-glance-tools'>
-        <button
-          className='forecast-toggle'
-          data-haptic='selection'
-          aria-label={
-            mode === 'days' ? 'Show hourly forecast' : 'Show daily forecast'
-          }
-          onClick={() => setMode((m) => (m === 'days' ? 'hours' : 'days'))}
-        >
-          <span>{mode === 'days' ? 'The week' : 'Next hours'}</span>
-          <SketchArrow direction='swap' />
-        </button>
-        {mode === 'hours' ? (
+        {wide ? (
+          <h3 className='forecast-glance-title'>Next hours</h3>
+        ) : (
+          <button
+            className='forecast-toggle'
+            data-haptic='selection'
+            aria-label={
+              mode === 'days' ? 'Show hourly forecast' : 'Show daily forecast'
+            }
+            onClick={() => setMode((m) => (m === 'days' ? 'hours' : 'days'))}
+          >
+            <span>{mode === 'days' ? 'The week' : 'Next hours'}</span>
+            <SketchArrow direction='swap' />
+          </button>
+        )}
+        {displayMode === 'hours' ? (
           <div className='forecast-pages'>
             <PageArrow
               disabled={safePage === 0}
@@ -127,8 +135,8 @@ export function ForecastStrip({
           <span className='forecast-glance-hint'>tap to peek</span>
         )}
       </div>
-      <div className={`forecast-glance-items ${mode}`}>
-        {mode === 'days'
+      <div className={`forecast-glance-items ${displayMode}`}>
+        {displayMode === 'days'
           ? days.map((d) => {
               const active =
                 selected?.kind === 'day' && selected.day.time === d.time;
@@ -180,7 +188,7 @@ export function ForecastStrip({
               );
             })}
       </div>
-      {!(mode === 'days' ? days.length : hours.length) && (
+      {!(displayMode === 'days' ? days.length : hours.length) && (
         <p className='fine-print'>Refresh to see the next forecast.</p>
       )}
     </section>

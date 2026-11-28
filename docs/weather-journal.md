@@ -77,6 +77,28 @@ Home Screen and Safari use the same `100dvh` layout; there is no `100vh` overrid
 
 `tests/weather-cities.spec.ts` covers saved-city swipes, wraparound, arrows/dots, saving/removing and persistence, real touch events through the native haptic layer, vertical/short gesture rejection, and short portrait/landscape layouts including Home Screen insets. City changes reset forecast previews and use the existing per-location cache/request cancellation. The swipe surface is limited to the main illustration/temperature; forecast graph dragging and detail-panel scrolling keep their gestures. Native tap targets remain inside that surface, and drags cannot activate the covered replay button.
 
+## Unfolded and wide screens
+
+At 800px and wider, Weather opens like a two-page notebook: the illustrated sky,
+temperature, quick facts and six paged hours sit on the left; the full seven-day
+forecast sits on the right. The compact weekly strip is replaced by hours to
+avoid repeating the same forecast. Tapping an hour or day updates the shared
+sky preview. Daily rows still unfold for details, and the document scrolls
+naturally when more room is needed.
+
+The weather tabs become a fixed right rail, with one inline reservation instead
+of a bottom gap. Its vertical tablist supports Up/Down, Home and End. All four
+safe-area edges are respected. Below 800px, including Duo portrait and split
+windows, the existing bottom tabs and week/hours switch return. Resizing does
+not remount the weather view or discard the selected city, preview or tab.
+Calculator keeps its existing layout.
+
+The layout uses ordinary responsive CSS, without device detection or requiring
+experimental posture APIs. The test matrix includes the Duo dimensions
+[published by WebKit](https://webkit.org/blog/18486/): 951×585/620 unfolded
+landscape, 669×867 inner portrait, 594×368 outer landscape and 385×571 split view.
+Browser layout checks do not verify the physical fold or installed-iOS chrome.
+
 ## Touch feedback and pen arrows
 
 All notebook arrows use `SketchArrow.tsx` SVG strokes, including mobile forecast paging, undo, refresh and the raised city chevron. The shared root `TouchFeedback.tsx` provides short touch pulses, discrete graph-scrubbing ticks, calculator success/error patterns, and finish cues for explicitly replayed sky, plant, crane and photo animations. Finish cues use the actual `animationend` event. Ambient rain, hover and automatic page drawings never arm a cue. A new interaction, navigation, lost focus or hidden page clears pending cues; reduced motion and the shared Touch feedback preference keep them quiet. That preference persists across the notebook, weather and calculator.

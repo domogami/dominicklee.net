@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { weatherFixture, weatherNow } from './weather-fixture';
 
 for (const width of [320, 390, 768, 1440]) {
-  test(`the full week unfolds below today in the same view at ${width}px`, async ({
+  test(`the full week shares the Now view at ${width}px`, async ({
     page,
   }, info) => {
     await page.setViewportSize({ width, height: 844 });
@@ -23,17 +23,25 @@ for (const width of [320, 390, 768, 1440]) {
     expect(
       await page.evaluate(() => getComputedStyle(document.body).overflowY)
     ).toBe('visible');
-    expect((await week.boundingBox())!.y).toBeGreaterThanOrEqual(
-      (await page.locator('.weather-today-page').boundingBox())!.y +
-        (await page.locator('.weather-today-page').boundingBox())!.height
-    );
+    const today = (await page.locator('.weather-today-page').boundingBox())!;
+    const weekBox = (await week.boundingBox())!;
+    if (width >= 800) {
+      expect(weekBox.x).toBeGreaterThanOrEqual(today.x + today.width);
+      expect(weekBox.y).toBeCloseTo(today.y, 0);
+      for (const low of await week.locator('.temp-low').all())
+        await expect(low).toBeInViewport({ ratio: 1 });
+    } else {
+      expect(weekBox.y).toBeGreaterThanOrEqual(today.y + today.height);
+    }
     await page.screenshot({
       path: info.outputPath(`weather-today-${width}.png`),
       animations: 'disabled',
     });
-    await page
-      .getByRole('button', { name: 'The week ahead', exact: true })
-      .click();
+    if (width < 800)
+      await page
+        .getByRole('button', { name: 'The week ahead', exact: true })
+        .click();
+    else await expect(page.locator('.weather-scroll-cue')).toBeHidden();
     await expect(
       week.getByRole('heading', { name: 'The week ahead' })
     ).toBeInViewport();

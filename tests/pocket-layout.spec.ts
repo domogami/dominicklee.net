@@ -123,27 +123,54 @@ test.describe('Christiane-style pocket shell', () => {
           await page.evaluate(() => document.documentElement.scrollWidth)
         ).toBeLessThanOrEqual(v.width);
         if (route === 'weather') {
+          const wide = v.width >= 800;
+          await expect(page.getByRole('tablist')).toHaveAttribute(
+            'aria-orientation',
+            wide ? 'vertical' : 'horizontal'
+          );
+          const today = (await page
+            .locator('.weather-today-page')
+            .boundingBox())!;
+          if (wide) {
+            expect(navBox.x + navBox.width).toBe(v.width);
+            expect(navBox.y).toBe(0);
+            expect(navBox.height).toBe(v.height);
+            expect(today.x + today.width).toBeLessThanOrEqual(navBox.x);
+          }
           await expect(
             page.locator('.forecast-glance-items button')
-          ).toHaveCount(7);
+          ).toHaveCount(wide ? 6 : 7);
           await expect(
             page.locator('.forecast-glance-items button small')
-          ).toHaveCount(7);
+          ).toHaveCount(wide ? 6 : 7);
           const bounds = await page
             .locator('.forecast-glance-items')
             .evaluate((el) => {
-              const top = document
+              const nav = document
                 .querySelector('.pocket-nav')!
-                .getBoundingClientRect().top;
+                .getBoundingClientRect();
+              const today = document
+                .querySelector('.weather-today-page')!
+                .getBoundingClientRect();
+              const wide = innerWidth >= 800;
+              const top = wide ? today.bottom : nav.top;
               return Array.from(
                 el.querySelectorAll('button, button small')
               ).map((item) => ({
                 bottom: item.getBoundingClientRect().bottom,
+                right: item.getBoundingClientRect().right,
+                edge: wide ? nav.left : innerWidth,
                 top,
               }));
             });
-          for (const r of bounds)
+          for (const r of bounds) {
             expect(r.bottom).toBeLessThanOrEqual(r.top + 1);
+            expect(r.right).toBeLessThanOrEqual(r.edge);
+          }
+          const last = page.locator('.forecast-glance-items button').last();
+          if (wide && v.height < 585) await last.scrollIntoViewIfNeeded();
+          await expect(last).toBeInViewport({ ratio: 1 });
+          await expect(last.locator('small')).toBeInViewport({ ratio: 1 });
         } else {
           const equals = page.getByRole('button', {
               name: 'Calculate result',

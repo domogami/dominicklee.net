@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Crane, NavTrail } from '@domlee/ui';
 
+/** Respond to the available window, including Duo split windows, without device sniffing. */
+export function useWideWeatherLayout() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const media = matchMedia('(min-width: 800px)');
+    const update = () => setWide(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  return wide;
+}
+
 export function SketchHome() {
   const [replay, setReplay] = useState(0);
   return (
@@ -32,12 +45,23 @@ export function usePocketFrame() {
       if (frame.style.getPropertyValue('--pocket-chrome-height') !== value)
         frame.style.setProperty('--pocket-chrome-height', value);
     };
-    measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(frame);
+    const observeChrome = () => {
+      observer.disconnect();
+      observer.observe(frame);
+      for (const child of frame.children) {
+        if (child.classList.contains('pocket-body')) break;
+        observer.observe(child);
+      }
+      measure();
+    };
+    observeChrome();
+    const children = new MutationObserver(observeChrome);
+    children.observe(frame, { childList: true });
     window.addEventListener('resize', measure);
     return () => {
       observer.disconnect();
+      children.disconnect();
       window.removeEventListener('resize', measure);
     };
   }, []);
@@ -77,22 +101,30 @@ export function AppTabs<T extends string>({
   select,
   label,
   prefix,
+  vertical = false,
 }: {
   tabs: { id: T; label: string; icon?: string }[];
   active: T;
   select: (tab: T) => void;
   label: string;
   prefix: string;
+  vertical?: boolean;
 }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const trail = useRef<HTMLDivElement>(null);
   return (
     <nav className='pocket-nav' aria-label={label}>
+      {prefix === 'weather' && (
+        <span className='pocket-nav-caption' aria-hidden='true'>
+          Weather
+        </span>
+      )}
       <div
         className='dm-nav-trail-host'
         ref={trail}
         role='tablist'
         aria-label={label}
+        aria-orientation={vertical ? 'vertical' : 'horizontal'}
       >
         <NavTrail
           containerRef={trail}
@@ -117,7 +149,11 @@ export function AppTabs<T extends string>({
             onClick={() => select(tab.id)}
             onKeyDown={(e) => {
               const step =
-                e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                e.key === (vertical ? 'ArrowDown' : 'ArrowRight')
+                  ? 1
+                  : e.key === (vertical ? 'ArrowUp' : 'ArrowLeft')
+                    ? -1
+                    : 0;
               if (!step && e.key !== 'Home' && e.key !== 'End') return;
               e.preventDefault();
               const next =

@@ -82,18 +82,35 @@ test.describe('Home Screen safe-area architecture', () => {
             await panel.evaluate((el) => getComputedStyle(el).overflowY)
           ).toBe('visible');
           const cards = page.locator('.forecast-glance-items button');
-          await expect(cards).toHaveCount(7);
+          const wide = v.width >= 800;
+          await expect(cards).toHaveCount(wide ? 6 : 7);
+          const today = (await page
+            .locator('.weather-today-page')
+            .boundingBox())!;
+          const rail = (await nav.boundingBox())!;
           for (const card of await cards.all()) {
+            if (wide) await card.scrollIntoViewIfNeeded();
             await expect(card).toBeInViewport({ ratio: 1 });
             const r = (await card.boundingBox())!,
               low = (await card.locator('small').boundingBox())!,
               navTop = (await nav.boundingBox())!.y;
-            expect(r.y + r.height).toBeLessThanOrEqual(navTop + 1);
-            expect(low.y + low.height).toBeLessThanOrEqual(navTop + 1);
+            if (wide) {
+              expect(r.x + r.width).toBeLessThanOrEqual(rail.x);
+              expect(low.x + low.width).toBeLessThanOrEqual(rail.x);
+              expect(r.y + r.height).toBeLessThanOrEqual(v.height);
+              expect(low.y + low.height).toBeLessThanOrEqual(v.height);
+            } else {
+              expect(r.y + r.height).toBeLessThanOrEqual(navTop + 1);
+              expect(low.y + low.height).toBeLessThanOrEqual(navTop + 1);
+            }
           }
           expect(
             await page.evaluate(() => document.documentElement.scrollHeight)
           ).toBeGreaterThan(v.height);
+          if (wide) {
+            expect(today.x + today.width).toBeLessThanOrEqual(rail.x);
+            await page.evaluate(() => scrollTo(0, 0));
+          }
           await page.screenshot({
             path: info.outputPath('weather-first-screen.png'),
             animations: 'disabled',
@@ -105,9 +122,12 @@ test.describe('Home Screen safe-area architecture', () => {
           await expect
             .poll(() => page.evaluate(() => scrollY))
             .toBeGreaterThan(0);
-          await expect(
-            week.getByRole('heading', { name: 'The week ahead' })
-          ).toBeInViewport();
+          if (wide)
+            await expect(week.locator('.forecast-day').last()).toBeInViewport();
+          else
+            await expect(
+              week.getByRole('heading', { name: 'The week ahead' })
+            ).toBeInViewport();
           expect(await panel.evaluate((el) => el.scrollTop)).toBe(0);
           const after = (await nav.boundingBox())!;
           expect(after.y + after.height).toBeCloseTo(await viewportBottom(), 0);
