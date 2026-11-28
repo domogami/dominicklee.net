@@ -15,7 +15,7 @@ async function mockWeather(page: Page, data: Weather = weatherFixture()) {
 test.describe('weather journal', () => {
   test.use({ serviceWorkers: 'block' });
 
-  test('forecast, unit conversion, unfolding, and sky play work without runtime errors', async ({
+  test('forecast, unit conversion, daily ranges, and sky play work without runtime errors', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -48,7 +48,7 @@ test.describe('weather journal', () => {
     await page.getByRole('button', { name: 'Back to now' }).click();
     await page.getByRole('tab', { name: 'Week', exact: true }).click();
     await expect(page.locator('.forecast-day')).toHaveCount(7);
-    await page.getByRole('button', { name: 'Unfold the next 3 days' }).click();
+    await page.getByRole('button', { name: '10 days', exact: true }).click();
     await expect(page.locator('.forecast-day')).toHaveCount(10);
     await page.locator('.forecast-day summary').first().click();
     await expect(page.locator('.day-detail').first()).toBeVisible();

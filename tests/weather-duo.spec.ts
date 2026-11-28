@@ -65,6 +65,9 @@ async function dashboardBounds(page: Page) {
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth)
   ).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight))
+    .toBeLessThanOrEqual(page.viewportSize()!.height + 1);
   await expect(page.getByRole('tablist')).toHaveAttribute(
     'aria-orientation',
     'vertical'
@@ -76,6 +79,18 @@ async function dashboardBounds(page: Page) {
   ).toHaveCount(0);
   await expect(page.locator('.weather-scroll-cue')).toBeHidden();
   await expect(page.locator('#overview-week .forecast-day')).toHaveCount(7);
+  await expect(
+    page.locator('#overview-week').getByRole('button', {
+      name: '10 days',
+      exact: true,
+    })
+  ).toBeInViewport({ ratio: 1 });
+  await expect(
+    page.locator('#overview-week').getByRole('button', {
+      name: 'Explore the weekly graph',
+      exact: true,
+    })
+  ).toBeInViewport({ ratio: 1 });
   for (const low of await page.locator('#overview-week .temp-low').all()) {
     await expect(low).toBeInViewport({ ratio: 1 });
     const box = (await low.boundingBox())!;
@@ -123,6 +138,56 @@ test.describe('Duo adaptive weather notebook', () => {
         .click();
       await expect(page.locator('.current-temperature')).toHaveText('64°');
     });
+
+  test('daily rows scroll only when the selected range or details need the space', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 951, height: 585 });
+    await openWeather(page);
+    const week = page.locator('#overview-week');
+    const rows = week.locator('.forecast-day');
+    const range = () =>
+      week.getByRole('button', { name: /^(7|10) days$/, exact: true });
+    await dashboardBounds(page);
+    await expect(range()).toHaveAccessibleName('10 days');
+    await expect(range()).toHaveAttribute('aria-expanded', 'false');
+    await range().click();
+    await expect(rows).toHaveCount(10);
+    await expect(range()).toHaveAccessibleName('7 days');
+    await expect(range()).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight)
+    ).toBeGreaterThan(585);
+    await rows.last().locator('summary').scrollIntoViewIfNeeded();
+    await expect(rows.last().locator('summary')).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+    expect(
+      await page.locator('#weather-panel-now').evaluate((el) => el.scrollTop)
+    ).toBe(0);
+    await range().click();
+    await expect(rows).toHaveCount(7);
+    await dashboardBounds(page);
+    const first = rows.first();
+    await first.locator('summary').click();
+    await expect(first).toHaveAttribute('open');
+    expect(
+      await page.evaluate(() => document.documentElement.scrollHeight)
+    ).toBeGreaterThan(585);
+    await first.locator('summary').click();
+    await expect(first).not.toHaveAttribute('open');
+    await dashboardBounds(page);
+    await page.setViewportSize({ width: 951, height: 900 });
+    await range().click();
+    await expect(rows).toHaveCount(10);
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollHeight))
+      .toBeLessThanOrEqual(901);
+    for (const summary of await rows.locator('summary').all())
+      await expect(summary).toBeInViewport({ ratio: 1 });
+    expect(
+      await page.evaluate(() => getComputedStyle(document.body).overflowY)
+    ).toBe('visible');
+  });
 
   test('rail honors asymmetric safe areas with saved cities and an alert', async ({
     page,

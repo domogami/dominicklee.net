@@ -86,6 +86,13 @@ avoid repeating the same forecast. Tapping an hour or day updates the shared
 sky preview. Daily rows still unfold for details, and the document scrolls
 naturally when more room is needed.
 
+The default Duo overview fits one screen, including saved-city controls and an
+advisory when space permits. Plain `10 days` / `7 days` and `Graph` controls share
+the forecast heading; there is no decorative subtitle or footer taking extra
+height. Extra days and opened daily details remain natural document content:
+they scroll when their actual height requires it, without locking or clipping
+the page.
+
 The weather tabs become a fixed right rail, with one inline reservation instead
 of a bottom gap. Its vertical tablist supports Up/Down, Home and End. All four
 safe-area edges are respected. Below 800px, including Duo portrait and split

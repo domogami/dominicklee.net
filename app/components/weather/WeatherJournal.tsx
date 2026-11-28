@@ -267,9 +267,27 @@ function Week({
       aria-labelledby={`${sectionId}-title`}
     >
       <div className='section-heading'>
-        <div>
-          <span className='week-eyebrow'>Your forecast, unfolded</span>
-          <h2 id={`${sectionId}-title`}>The week ahead</h2>
+        <h2 id={`${sectionId}-title`}>The week ahead</h2>
+        <div className='week-controls'>
+          {days.length > 7 && (
+            <button
+              className='text-button more-days'
+              aria-expanded={all}
+              onClick={() => setAll((v) => !v)}
+            >
+              {all ? '7 days' : '10 days'}
+            </button>
+          )}
+          {overview && (
+            <Button
+              variant='ghost'
+              className='week-explore'
+              aria-label='Explore the weekly graph'
+              onClick={onExplore}
+            >
+              Graph <SketchArrow />
+            </Button>
+          )}
         </div>
       </div>
       {!overview && (
@@ -349,19 +367,6 @@ function Week({
           </details>
         ))}
       </div>
-      {overview && (
-        <Button variant='ghost' className='week-explore' onClick={onExplore}>
-          Explore the weekly graph <SketchArrow />
-        </Button>
-      )}
-      {days.length > 7 && (
-        <button
-          className='text-button more-days'
-          onClick={() => setAll((v) => !v)}
-        >
-          {all ? 'Fold back to 7 days −' : 'Unfold the next 3 days +'}
-        </button>
-      )}
     </section>
   );
 }
