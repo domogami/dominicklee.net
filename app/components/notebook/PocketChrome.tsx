@@ -112,13 +112,23 @@ export function AppTabs<T extends string>({
 }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const trail = useRef<HTMLDivElement>(null);
+  const [touchFocus, setTouchFocus] = useState(false);
+  useEffect(() => {
+    const keyboard = () => setTouchFocus(false);
+    document.addEventListener('keydown', keyboard, true);
+    return () => document.removeEventListener('keydown', keyboard, true);
+  }, []);
   return (
-    <nav className='pocket-nav' aria-label={label}>
-      {prefix === 'weather' && (
-        <span className='pocket-nav-caption' aria-hidden='true'>
-          Weather
-        </span>
-      )}
+    <nav
+      className='pocket-nav'
+      aria-label={label}
+      data-touch-focus={touchFocus ? 'true' : undefined}
+      onPointerDownCapture={(event) =>
+        setTouchFocus(
+          event.pointerType === 'touch' || event.pointerType === 'pen'
+        )
+      }
+    >
       <div
         className='dm-nav-trail-host'
         ref={trail}

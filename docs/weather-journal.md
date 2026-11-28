@@ -93,6 +93,21 @@ windows, the existing bottom tabs and week/hours switch return. Resizing does
 not remount the weather view or discard the selected city, preview or tab.
 Calculator keeps its existing layout.
 
+The native haptic layer uses `display: contents` and never participates in the
+rail's flex layout. Only the explicit tablist receives navigation layout rules;
+each tab keeps its icon, label and touch area at full height. The redundant rail
+caption is removed. Touch taps do not leave a dashed keyboard focus ring; any
+keyboard input restores the ordinary focus indicator. When a very short window
+cannot fit all four tabs, the rail scrolls instead of squeezing their labels.
+
+This rail is part of the web page. [WebKit reserves the neighboring system
+column](https://webkit.org/blog/18486/#web-content-under-the-controls) for Safari
+and iOS controls, extending the page background into it. Safari 27.2 and the
+27.3 beta documentation do not expose an API for inserting PWA buttons there.
+Sharing Apple's native bar would require an iOS shell with actual
+[SwiftUI or UIKit navigation controls](https://developer.apple.com/videos/play/tech-talks/111462/),
+rather than only wrapping the existing HTML tabs in a web view.
+
 The layout uses ordinary responsive CSS, without device detection or requiring
 experimental posture APIs. The test matrix includes the Duo dimensions
 [published by WebKit](https://webkit.org/blog/18486/): 951×585/620 unfolded

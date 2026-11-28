@@ -352,7 +352,7 @@ test.describe('Duo direct-touch navigation', () => {
 
   test('a real tap activates each rail or bottom tab exactly once after resizing', async ({
     page,
-  }) => {
+  }, info) => {
     await page.setViewportSize({ width: 951, height: 585 });
     await page.addInitScript(() => {
       Object.defineProperty(HTMLInputElement.prototype, 'switch', {
@@ -365,6 +365,10 @@ test.describe('Duo direct-touch navigation', () => {
         configurable: true,
         value: undefined,
       });
+      localStorage.setItem(
+        'weather-journal:preferences:v1',
+        JSON.stringify({ theme: 'dark', motion: true })
+      );
       (window as any).weatherTabActivations = [];
       document.addEventListener(
         'click',
@@ -383,6 +387,21 @@ test.describe('Duo direct-touch navigation', () => {
       {
         width: 951,
         height: 585,
+        top: 20,
+        bottom: 21,
+        left: 26,
+        right: 12,
+        label: 'Now',
+        id: 'now',
+        orientation: 'vertical',
+      },
+      {
+        width: 844,
+        height: 390,
+        top: 20,
+        bottom: 21,
+        left: 26,
+        right: 12,
         label: 'Hours',
         id: 'hours',
         orientation: 'vertical',
@@ -390,6 +409,10 @@ test.describe('Duo direct-touch navigation', () => {
       {
         width: 385,
         height: 571,
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
         label: 'Now',
         id: 'now',
         orientation: 'horizontal',
@@ -397,6 +420,10 @@ test.describe('Duo direct-touch navigation', () => {
       {
         width: 951,
         height: 620,
+        top: 20,
+        bottom: 21,
+        left: 26,
+        right: 12,
         label: 'Week',
         id: 'week',
         orientation: 'vertical',
@@ -404,16 +431,80 @@ test.describe('Duo direct-touch navigation', () => {
       {
         width: 951,
         height: 585,
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
         label: 'Hours',
         id: 'hours',
         orientation: 'vertical',
       },
     ]) {
       await page.setViewportSize({ width: step.width, height: step.height });
+      await page.locator('.pocket-app').evaluate((el, step) => {
+        for (const side of ['top', 'bottom', 'left', 'right'] as const)
+          (el as HTMLElement).style.setProperty(
+            `--pocket-safe-${side}`,
+            `${step[side]}px`
+          );
+      }, step);
       await expect(page.getByRole('tablist')).toHaveAttribute(
         'aria-orientation',
         step.orientation
       );
+      const rail = page.locator('.pocket-nav');
+      // Native touch feedback injects this sibling only on capable touch
+      // browsers. It must never turn into another flex item in the rail.
+      await expect(rail.locator(':scope > .native-tap-layer')).toHaveCSS(
+        'display',
+        'contents'
+      );
+      await expect(page.locator('.pocket-nav-caption')).toHaveCount(0);
+      if (step.orientation === 'vertical') {
+        const layout = await rail.evaluate((el) => {
+          const nav = el.getBoundingClientRect(),
+            css = getComputedStyle(el),
+            host = el
+              .querySelector('.dm-nav-trail-host')!
+              .getBoundingClientRect();
+          return {
+            above: host.top - nav.top - parseFloat(css.paddingTop),
+            below: nav.bottom - host.bottom - parseFloat(css.paddingBottom),
+            rows: Array.from(el.querySelectorAll('[role="tab"]')).map(
+              (button) => ({
+                button: button.getBoundingClientRect().toJSON(),
+                icon: button
+                  .querySelector('svg')!
+                  .getBoundingClientRect()
+                  .toJSON(),
+                label: button
+                  .querySelector(':scope > span')!
+                  .getBoundingClientRect()
+                  .toJSON(),
+              })
+            ),
+          };
+        });
+        expect(layout.above).toBeGreaterThanOrEqual(0);
+        expect(layout.below).toBeGreaterThanOrEqual(0);
+        expect(Math.abs(layout.above - layout.below)).toBeLessThanOrEqual(1);
+        for (const [index, row] of layout.rows.entries()) {
+          expect(row.button.height).toBe(60);
+          expect(row.icon.height).toBeGreaterThanOrEqual(20);
+          expect(row.label.height).toBeGreaterThanOrEqual(18);
+          expect(row.icon.top).toBeGreaterThanOrEqual(row.button.top);
+          expect(row.icon.bottom).toBeLessThanOrEqual(row.label.top);
+          expect(row.label.bottom).toBeLessThanOrEqual(row.button.bottom);
+          expect(row.icon.left).toBeGreaterThanOrEqual(row.button.left);
+          expect(row.icon.right).toBeLessThanOrEqual(row.button.right);
+          expect(row.label.left).toBeGreaterThanOrEqual(row.button.left);
+          expect(row.label.right).toBeLessThanOrEqual(row.button.right);
+          if (index)
+            expect(row.button.top).toBeGreaterThanOrEqual(
+              layout.rows[index - 1].button.bottom
+            );
+        }
+      }
       const button = page.getByRole('tab', { name: step.label, exact: true });
       await expect(button).toBeInViewport({ ratio: 1 });
       const box = (await button.boundingBox())!;
@@ -431,10 +522,31 @@ test.describe('Duo direct-touch navigation', () => {
         .toBe(step.label);
       await page.touchscreen.tap(point.x, point.y);
       await expect(button).toHaveAttribute('aria-selected', 'true');
+      await expect
+        .poll(() => button.evaluate((el) => getComputedStyle(el).outlineStyle))
+        .toBe('none');
       activations.push(`weather-tab-${step.id}`);
       await expect
         .poll(() => page.evaluate(() => (window as any).weatherTabActivations))
         .toEqual(activations);
+      if (step.id === 'now' && step.orientation === 'vertical') {
+        await expect(page.locator('.weather-journal')).toHaveAttribute(
+          'data-theme',
+          'dark'
+        );
+        await page.screenshot({
+          path: info.outputPath('duo-native-dark-951x585.png'),
+          animations: 'disabled',
+        });
+      }
     }
+    const hours = page.getByRole('tab', { name: 'Hours', exact: true });
+    await hours.press('ArrowDown');
+    const week = page.getByRole('tab', { name: 'Week', exact: true });
+    await expect(week).toBeFocused();
+    await expect(week).toHaveAttribute('aria-selected', 'true');
+    await expect
+      .poll(() => week.evaluate((el) => getComputedStyle(el).outlineStyle))
+      .toBe('dashed');
   });
 });
