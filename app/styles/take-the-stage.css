@@ -1,0 +1,108 @@
+@font-face {
+  font-family: 'Take The Stage Lexend';
+  src: url('/fonts/Lexend-Light.ttf') format('truetype');
+  font-weight: 300 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Take The Stage Poppins';
+  src: url('/fonts/f9cc56a6-1dc1-4ab8-a185-6fb759ffba46.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+body:has(.take-the-stage) {
+  margin: 0;
+  background: #efe7d7;
+}
+
+.take-the-stage {
+  --stage-paper: #efe7d7;
+  --stage-raised: #fcf9f1;
+  --stage-ink: #252b2e;
+  --stage-muted: #62675f;
+  --stage-accent: #0e7c79;
+  --stage-border: #c8c0b1;
+
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: clamp(1rem, 4vw, 3.5rem);
+  background-color: var(--stage-paper);
+  background-image: radial-gradient(#252b2e24 0.7px, transparent 0.9px);
+  background-size: 26px 26px;
+  color: var(--stage-ink);
+  font:
+    400 1rem/1.55 'Take The Stage Lexend',
+    sans-serif;
+}
+
+.take-the-stage__page {
+  max-width: 74rem;
+  margin-inline: auto;
+}
+
+.take-the-stage__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.take-the-stage__home {
+  color: var(--stage-accent);
+  text-underline-offset: 0.2em;
+}
+
+.take-the-stage__series {
+  margin: 1.2rem 0 0;
+  color: var(--stage-muted);
+}
+
+.take-the-stage h1 {
+  margin: 0.2rem 0 0;
+  font:
+    700 clamp(2rem, 5vw, 3.8rem)/1.05 'Take The Stage Poppins',
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+
+.take-the-stage__standalone {
+  display: inline-block;
+  padding: 0.55em 0.85em;
+  border: 1px solid var(--stage-border);
+  border-radius: 0.25rem;
+  background: var(--stage-raised);
+  box-shadow: 2px 3px 0 #252b2e18;
+  color: var(--stage-ink);
+  text-underline-offset: 0.2em;
+}
+
+.take-the-stage__standalone:hover {
+  border-color: var(--stage-accent);
+  color: var(--stage-accent);
+}
+
+.take-the-stage :is(a, iframe):focus-visible {
+  outline: 2px solid var(--stage-accent);
+  outline-offset: 4px;
+}
+
+.take-the-stage__deck {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  border: 1px solid var(--stage-ink);
+  border-radius: 0.35rem;
+  background: #2b3034;
+  box-shadow: 4px 5px 0 #252b2e20;
+}
+
+.take-the-stage__hint {
+  margin: 0.75rem 0 0;
+  color: var(--stage-muted);
+  font-size: 0.94rem;
+}

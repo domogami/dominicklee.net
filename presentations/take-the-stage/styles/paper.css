@@ -1,0 +1,165 @@
+/* Domino UI's paper and chrome colors, set per slide so presenter previews
+   and light/dark slides can coexist in the same window. */
+.deck-paper {
+  --dm-paper: #efe7d7;
+  --dm-surface: #f7f3e9;
+  --dm-raised: #fcf9f1;
+  --dm-ink: #252b2e;
+  --dm-muted: #696b63;
+  --dm-border: #c8c0b1;
+  --dm-accent: #0e7c79;
+  --dm-sage: #d5e3cd;
+  --dm-peach: #eed5bf;
+  --dm-lavender: #ded9e8;
+  --dm-blue: #c6d9de;
+  --dm-chrome: #f0eadd;
+  --dm-chrome-ink: #252b2e;
+  --dm-chrome-border: #cfc5b4;
+  --dm-card-shadow: 3px 4px 0 #252b2e18;
+  --dm-heading: Poppins, sans-serif;
+  --dm-body: Lexend, sans-serif;
+  --dm-mono: 'IBM Plex Mono', monospace;
+  --dm-hand: Caveat, cursive;
+  --dm-lettered: Kalam, cursive;
+  --sheet-inset: 0px;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  background: var(--dm-chrome);
+  color: var(--dm-ink);
+  font-family: var(--dm-body);
+  font-weight: 400;
+}
+
+.deck-paper[data-tone="hybrid"] {
+  --dm-chrome: #2b3034;
+  --dm-chrome-ink: #efe7d7;
+  --dm-chrome-border: #50565a;
+  --sheet-inset: 24px;
+}
+
+.deck-paper[data-tone="dark"] {
+  --dm-paper: #2b3034;
+  --dm-surface: #323b3e;
+  --dm-raised: #394347;
+  --dm-ink: #efe7d7;
+  --dm-muted: #b1b4a8;
+  --dm-border: #566164;
+  --dm-accent: #b6cf8e;
+  --dm-sage: #3e5144;
+  --dm-peach: #614e42;
+  --dm-lavender: #4a455a;
+  --dm-blue: #384e57;
+  --dm-chrome: #252b2e;
+  --dm-chrome-ink: #efe7d7;
+  --dm-chrome-border: #50565a;
+  --dm-card-shadow: 3px 4px 0 #0004;
+}
+
+.deck-paper .deck-sheet {
+  position: absolute;
+  display: grid;
+  inset: var(--sheet-inset);
+  padding: 53px 68px 60px;
+  min-width: 0;
+  background-color: var(--dm-paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--dm-ink) 15%, transparent) .75px, transparent 1px);
+  background-position: 14px 12px;
+  background-size: 26px 26px;
+}
+
+.deck-paper[data-tone="hybrid"] .deck-sheet {
+  inset: 22px 22px 33px 39px;
+  padding: 48px 54px 48px;
+  border: 1px solid var(--dm-border);
+  border-radius: 5px 13px 9px 4px;
+  box-shadow: 6px 6px 0 #0004, inset 5px 0 10px #252b2e0c;
+}
+
+.deck-paper[data-tone="hybrid"] .deck-sheet::before {
+  position: absolute;
+  content: '';
+  inset: 0 auto 0 12px;
+  width: 1px;
+  background: color-mix(in srgb, var(--dm-border) 65%, transparent);
+  pointer-events: none;
+}
+
+.deck-paper .deck-folio {
+  position: absolute;
+  right: 60px;
+  bottom: 23px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--dm-muted);
+  font: 400 12px/1 var(--dm-mono);
+}
+
+.deck-paper .deck-folio::before {
+  content: '';
+  width: 25px;
+  height: 1px;
+  background: var(--dm-border);
+}
+
+.deck-paper[data-tone="hybrid"] .deck-folio {
+  right: 31px;
+  bottom: 10px;
+  color: var(--dm-chrome-ink);
+}
+
+.deck-paper[data-tone="hybrid"] .deck-folio::before {
+  background: var(--dm-chrome-border);
+}
+
+.deck-paper :where(h1, h2, h3, p, figure, ul, ol) {
+  margin: 0;
+}
+
+.deck-paper :is(h1, h2, h3) {
+  font-family: var(--dm-heading);
+  color: inherit;
+}
+
+.deck-paper h1 {
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -.057em;
+  line-height: 1.075;
+}
+
+.deck-paper h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.036em;
+  line-height: 1.18;
+}
+
+.deck-paper p {
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.deck-paper .eyebrow {
+  margin: 0 0 13px;
+  color: var(--dm-accent);
+  font: 500 13px/1.3 var(--dm-mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.deck-paper .lede {
+  max-width: 39ch;
+  margin-top: 15px;
+  color: var(--dm-muted);
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.deck-paper :is(kbd, code) {
+  font-family: var(--dm-mono);
+}

@@ -6,6 +6,7 @@ node_modules
 build/
 .react-router/
 public/build/
+/public/take-the-stage/deck/
 playwright-report/
 test-results/
 .env.*

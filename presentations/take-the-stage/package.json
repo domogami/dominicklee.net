@@ -1,0 +1,18 @@
+{
+  "name": "mac-workflow-slidev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "slidev --port 3030",
+    "build": "slidev build --base /take-the-stage/deck/ --router-mode hash --without-notes --out ../../public/take-the-stage/deck"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "3.5.47"
+  }
+}

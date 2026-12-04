@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev --host 0.0.0.0 --port 3000",
-    "build": "react-router build",
+    "build": "npm run build:take-the-stage && react-router build",
     "build:netlify": "npm run build",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
@@ -13,7 +13,8 @@
     "format:check": "prettier --check app tests docs scripts *.ts *.json *.md .github/workflows/*.yml",
     "check": "npm run format:check && npm run typecheck && npm run build && npm run check:build",
     "check:build": "node scripts/check-build.mjs",
-    "test:install": "playwright install chromium"
+    "test:install": "playwright install chromium",
+    "build:take-the-stage": "npm ci --prefix presentations/take-the-stage --no-audit --no-fund && npm run build --prefix presentations/take-the-stage"
   },
   "dependencies": {
     "@domlee/ui": "git+https://github.com/domogami/Domino-UI.git#7421c4f955fc396e8d5fc533815f4c5339df302c",

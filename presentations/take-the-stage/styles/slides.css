@@ -1,0 +1,399 @@
+.deck-paper .slide-body {
+  min-width: 0;
+  align-self: center;
+}
+
+.deck-paper .slide-heading {
+  margin-bottom: 32px;
+}
+
+.deck-paper .slide-heading:last-child {
+  margin-bottom: 0;
+}
+
+.deck-paper .cover-grid,
+.deck-paper .split,
+.deck-paper .demo-grid {
+  display: grid;
+  align-items: center;
+  gap: 40px;
+}
+
+.deck-paper .cover-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.deck-paper .cover-copy {
+  position: relative;
+  z-index: 1;
+  padding: 10px 0;
+}
+
+.deck-paper .cover-mark {
+  width: 240px;
+  margin: 0 0 38px;
+}
+
+.deck-paper .cover-copy .eyebrow {
+  margin-bottom: 18px;
+}
+
+.deck-paper .cover-copy h1 {
+  font-size: 91px;
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+
+.deck-paper .cover-copy .lede {
+  max-width: 30ch;
+  margin-top: 25px;
+}
+
+.deck-paper .cover-illustration {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  aspect-ratio: 1.03;
+  position: relative;
+  isolation: isolate;
+}
+
+.deck-paper .cover-illustration::before,
+.deck-paper .cover-illustration::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  border: 1px solid var(--dm-border);
+  border-radius: 3px;
+}
+
+.deck-paper .cover-illustration::before {
+  inset: 23px 9px 25px 22px;
+  transform: rotate(5deg);
+  background: var(--dm-sage);
+  box-shadow: var(--dm-card-shadow);
+}
+
+.deck-paper .cover-illustration::after {
+  inset: 15px 15px 33px 16px;
+  transform: rotate(-4deg);
+  background-color: var(--dm-surface);
+  background-image: repeating-linear-gradient(transparent 0 26px, #c8c0b150 26px 27px);
+  box-shadow: var(--dm-card-shadow);
+}
+
+.deck-paper .deck-sketch {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.deck-paper .cover-illustration .deck-sketch {
+  position: absolute;
+  width: 100%;
+  height: 91%;
+  padding: 10px 4px;
+  transform: rotate(-3deg) translateY(-2px);
+}
+
+.deck-paper .split {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+}
+
+.deck-paper .demo-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.deck-paper .slide-illustration,
+.deck-paper .demo-illustration {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 362px;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.deck-paper .slide-illustration .deck-sketch {
+  max-height: 355px;
+  padding: 10px;
+}
+
+.deck-paper .demo-illustration::before {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: 23px -12px 30px 17px;
+  transform: rotate(3deg);
+  border: 1px solid var(--dm-border);
+  border-radius: 5px;
+  background-color: var(--dm-surface);
+  background-image: repeating-linear-gradient(transparent 0 26px, #efe7d712 26px 27px);
+  box-shadow: 5px 6px 0 #0003;
+}
+
+.deck-paper .demo-illustration .deck-sketch {
+  max-height: 345px;
+  padding: 8px 4px;
+  transform: rotate(-3deg);
+}
+
+.deck-paper .demo-copy h1 {
+  max-width: 11ch;
+}
+
+.deck-paper .cue-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 23%, transparent);
+}
+
+.deck-paper .demo-list {
+  display: grid;
+  padding: 0;
+  margin: 23px 0 0;
+  list-style: none;
+}
+
+.deck-paper .demo-list li {
+  position: relative;
+  margin: 0;
+  padding: 11px 0 11px 25px;
+  border-top: 1px solid var(--dm-border);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.deck-paper .demo-list li:last-child {
+  border-bottom: 1px solid var(--dm-border);
+}
+
+.deck-paper .demo-list li::before {
+  position: absolute;
+  content: '';
+  top: 17px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--dm-accent);
+  border-radius: 2px;
+  transform: rotate(13deg);
+}
+
+.deck-paper .tool-grid,
+.deck-paper .stats-grid,
+.deck-paper .pipeline {
+  display: grid;
+  align-items: stretch;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.deck-paper .tool-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.deck-paper .stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.deck-paper .pipeline {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 23px;
+  list-style: none;
+}
+
+.deck-paper .paper-card {
+  --card-tint: var(--dm-sage);
+  position: relative;
+  min-width: 0;
+  background: var(--dm-raised);
+  padding: 25px 26px;
+  border: 1px solid var(--dm-border);
+  border-top: 6px solid var(--card-tint);
+  border-radius: 4px;
+  box-shadow: var(--dm-card-shadow);
+  transform-origin: top center;
+}
+
+.deck-paper .paper-card:nth-child(2) {
+  --card-tint: var(--dm-peach);
+}
+
+.deck-paper .paper-card:nth-child(3) {
+  --card-tint: var(--dm-lavender);
+}
+
+.deck-paper .paper-card:nth-child(4) {
+  --card-tint: var(--dm-blue);
+}
+
+.deck-paper .paper-card p {
+  font-size: 19px;
+  line-height: 1.44;
+}
+
+.deck-paper .paper-card p + p {
+  margin-top: 10px;
+}
+
+.deck-paper .paper-card h2 + p {
+  margin-top: 9px;
+}
+
+.deck-paper .tool-lockup {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.deck-paper .note-tool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.deck-paper .note-tool .eyebrow {
+  margin-bottom: 0;
+}
+
+.deck-paper .tool-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--dm-ink) 15%, transparent);
+  border-radius: 8px;
+  background: var(--dm-sage);
+  color: var(--dm-ink);
+  font: 600 17px/1 var(--dm-mono);
+}
+
+.deck-paper .tool-mark[data-tint="peach"] {
+  background: var(--dm-peach);
+}
+
+.deck-paper .tool-mark[data-tint="blue"] {
+  background: var(--dm-blue);
+}
+
+.deck-paper .tool-mark[data-tint="lavender"] {
+  background: var(--dm-lavender);
+}
+
+.deck-paper .tool-mark :is(svg, img) {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.deck-paper :is(.note-tool, .pipeline h2) .tool-mark {
+  width: 26px;
+  height: 26px;
+  flex-basis: 26px;
+  border-radius: 5px;
+}
+
+.deck-paper :is(.note-tool, .pipeline h2) .tool-mark img {
+  width: 16px;
+  height: 16px;
+}
+
+.deck-paper kbd {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--dm-border);
+  border-radius: 4px;
+  background: var(--dm-surface);
+  box-shadow: 0 2px 0 var(--dm-border);
+  color: inherit;
+  font-size: .87em;
+}
+
+.deck-paper .stats-grid .stat-value {
+  margin: 0 0 16px;
+  color: var(--dm-accent);
+  font: 700 66px/.9 var(--dm-lettered);
+}
+
+.deck-paper .pipeline .paper-card {
+  margin: 0;
+  min-height: 148px;
+  padding: 20px 16px;
+}
+
+.deck-paper .pipeline h2 {
+  font-size: 21px;
+}
+
+.deck-paper .pipeline h2 .tool-mark {
+  vertical-align: middle;
+}
+
+.deck-paper .pipeline p {
+  font-size: 18px;
+}
+
+.deck-paper .pipeline .paper-card + .paper-card::before {
+  position: absolute;
+  content: '';
+  top: calc(50% - 3px);
+  left: -20px;
+  width: 13px;
+  height: 7px;
+  background: var(--dm-accent);
+  clip-path: polygon(0 38%, 64% 38%, 64% 0, 100% 50%, 64% 100%, 64% 62%, 0 62%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Slidev owns the click state. The folded edge eases out over the same
+     360ms duration as Domino UI's paper dialog. */
+  .deck-paper .paper-card.slidev-vclick-target {
+    transition: opacity .22s ease, transform .36s cubic-bezier(.2, .65, .28, 1);
+  }
+
+  .deck-paper .paper-card.slidev-vclick-hidden {
+    transform: perspective(680px) rotateX(-26deg) translateY(-5px);
+  }
+
+  #slideshow .slidev-page-active .cover-illustration {
+    animation: cover-settle .88s cubic-bezier(.17, .67, .29, 1) .16s both;
+  }
+
+  @keyframes cover-settle {
+    from {
+      opacity: 0;
+      transform: translate3d(18px, 12px, 0) rotate(3deg);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-paper *,
+  .deck-paper *::before,
+  .deck-paper *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
+
+  #slideshow :is(.fade-enter-active, .fade-leave-active) {
+    transition-duration: 0s !important;
+  }
+}

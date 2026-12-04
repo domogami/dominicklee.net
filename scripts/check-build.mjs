@@ -25,6 +25,18 @@ for (const asset of [
   await access(`build/client/weather/${asset}`);
   await access(`build/client/calculator/${asset}`);
 }
+const deckPath = '/take-the-stage/deck/';
+const deckIndex = await readFile(`build/client${deckPath}index.html`, 'utf8');
+const deckModule = deckIndex.match(
+  /<script\b(?=[^>]*\stype=["']module["'])[^>]*\ssrc=["']([^"']+)["'][^>]*>/
+)?.[1];
+assert(
+  deckModule?.startsWith(`${deckPath}assets/`),
+  'The Slidev entry module must be served from the deck’s asset directory.'
+);
+await access(`build/client${deckModule}`);
+await access(`build/client${deckPath}brand/fonts/Poppins-Bold.woff2`);
+await access(`build/client${deckPath}illustrations/mac-workflow.webp`);
 const { default: handler, config } = await import(
   pathToFileURL(resolve(handlerPath))
 );
@@ -43,6 +55,23 @@ for (const [pathname, marker] of [
   assert.equal(response.status, 200, `Server rendering failed: ${pathname}`);
   assert((await response.text()).includes(marker), `Missing page: ${pathname}`);
 }
+const stagePage = await handler(
+  new Request('https://dominicklee.net/take-the-stage/'),
+  {}
+);
+assert.equal(
+  stagePage.status,
+  200,
+  'Server rendering failed: /take-the-stage/'
+);
+const stageEmbed = (await stagePage.text()).match(
+  /<iframe\b[^>]*\ssrc=["']([^"']+)["'][^>]*>/
+)?.[1];
+assert.equal(
+  stageEmbed,
+  deckPath,
+  'The Take The Stage embed points to the wrong URL.'
+);
 const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 for (const name of Object.keys({
   ...pkg.dependencies,

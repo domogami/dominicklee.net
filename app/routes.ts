@@ -15,6 +15,7 @@ export default [
   route('flight-performance', 'routes/flight-performance.tsx'),
   route('flight-performance/weather', 'routes/flight-performance.weather.ts'),
   route('studies/haptics', 'routes/haptics-study.tsx'),
+  route('take-the-stage', 'routes/take-the-stage.tsx'),
   route('archive/portfolio', 'routes/archive.portfolio.ts'),
   layout('routes/legacy-layout.tsx', [
     route('startpage', 'routes/startpage.tsx', [
