@@ -4,6 +4,8 @@ This package owns the public edition of **My Mac, remapped**. It has its own Sli
 
 Edit `slides.md` to update the public slides. Keep personal presenter notes in your standalone local Slidev deck. The public build omits notes and presenter mode.
 
+The paper layout starts entrance motion when the active slide is at least half in view. Use `v-click` in the slide source for reveals you want to advance manually.
+
 ```sh
 npm ci
 npm run dev

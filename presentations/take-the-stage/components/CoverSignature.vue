@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import { useIsSlideActive, useNav, useSlideContext } from '@slidev/client'
-import { computed, ref } from 'vue'
+import { inject, ref } from 'vue'
+import { slideVisibleKey } from '../composables/useSlideVisibility'
 import DomLeeMark from './DomLeeMark.vue'
 
-const { $renderContext } = useSlideContext()
-const { isPrintMode } = useNav()
-const isActive = useIsSlideActive()
+const visible = inject(slideVisibleKey, ref(false))
 const replayKey = ref(0)
-const interactive = computed(() => !isPrintMode.value
-  && isActive.value
-  && ($renderContext.value === 'slide' || $renderContext.value === 'presenter'))
 
 function replay(event: MouseEvent) {
   replayKey.value += 1
@@ -22,9 +17,9 @@ function replay(event: MouseEvent) {
 
 <template>
   <div class="cover-signature cover-mark">
-    <DomLeeMark :animate="interactive" :replay-key="replayKey" />
+    <DomLeeMark :animate="visible" :replay-key="replayKey" />
     <button
-      v-if="interactive"
+      v-if="visible"
       type="button"
       class="signature-replay"
       aria-label="Replay Dom.Lee animation"
@@ -40,19 +35,14 @@ function replay(event: MouseEvent) {
 
 <style scoped>
 .cover-signature {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
   align-items: center;
   gap: 8px;
 }
 
-.cover-signature :deep(.dom-lee-mark) {
-  flex: 1;
-  min-width: 0;
-}
-
 .signature-replay {
   display: grid;
-  flex: none;
   place-items: center;
   width: 28px;
   height: 28px;
