@@ -372,12 +372,13 @@
     transform: perspective(680px) rotateX(-26deg) translateY(-5px);
   }
 
+  /* Release the entrance transform when it ends so Chromium repaints the vector artwork sharply. */
   .deck-paper[data-slide-visible] :is(.slide-heading, .demo-copy) {
-    animation: paper-rise .48s cubic-bezier(.2, .67, .29, 1) both;
+    animation: paper-rise .48s cubic-bezier(.2, .67, .29, 1) backwards;
   }
 
   .deck-paper[data-slide-visible] :is(.tool-grid, .stats-grid, .pipeline, .split .demo-list) {
-    animation: paper-rise .54s cubic-bezier(.2, .67, .29, 1) .09s both;
+    animation: paper-rise .54s cubic-bezier(.2, .67, .29, 1) .09s backwards;
   }
 
   .deck-paper[data-slide-visible] :is(.slide-illustration, .demo-illustration) {

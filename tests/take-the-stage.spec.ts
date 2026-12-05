@@ -34,6 +34,7 @@ test('the embedded deck animates when each slide comes into view', async ({
   await page.keyboard.press('ArrowDown');
   const heading = visible.locator('.slide-heading');
   await expect(heading).toHaveCSS('animation-name', 'paper-rise');
+  await expect(heading).toHaveCSS('animation-fill-mode', 'backwards');
 
   await expect(
     deck.locator('[data-folio="cover"] .dom-lee-mark')
