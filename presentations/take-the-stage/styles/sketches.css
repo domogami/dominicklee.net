@@ -1,0 +1,94 @@
+/* Adapted from Domino UI's NotebookSketch pen and paper styles. */
+.deck-sketch--vector {
+  --sketch-ink: #252b2e;
+  --sketch-accent: #0e7c79;
+  --sketch-paper: #f7f3e9;
+}
+
+.deck-sketch--vector[data-tone="dark"] {
+  --sketch-ink: #efe7d7;
+  --sketch-accent: #b6cf8e;
+  --sketch-paper: #323b3e;
+}
+
+.deck-sketch--vector > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--sketch-ink);
+  shape-rendering: geometricPrecision;
+}
+
+.deck-sketch--vector .dm-notebook-sketch-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.deck-sketch--vector .dm-notebook-sketch-accent {
+  color: var(--sketch-accent);
+}
+
+.deck-sketch--vector .dm-notebook-sketch-muted {
+  opacity: .42;
+}
+
+.deck-sketch--vector .dm-notebook-sketch-hatch {
+  stroke-width: .75;
+  opacity: .34;
+}
+
+.deck-sketch--vector .dm-notebook-sketch-paper {
+  fill: var(--sketch-paper);
+  stroke: none;
+}
+
+.deck-sketch--vector .dm-notebook-sketch-wash {
+  fill: var(--sketch-accent);
+  fill-opacity: .12;
+  stroke: none;
+}
+
+.deck-sketch--vector .dm-notebook-sketch-caption {
+  fill: var(--sketch-accent);
+  stroke: none;
+  font: 400 19px Caveat, cursive;
+  letter-spacing: -.15px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .deck-paper[data-slide-visible] .deck-sketch--vector .dm-notebook-sketch-line {
+    animation: sketch-draw 1280ms cubic-bezier(.3, .08, .24, 1)
+      calc(110ms + var(--dm-sketch-step, 0) * 86ms) backwards;
+  }
+
+  .deck-paper[data-slide-visible] .deck-sketch--vector
+    :is(.dm-notebook-sketch-wash, .dm-notebook-sketch-caption) {
+    animation: sketch-ink 240ms ease-out
+      calc(620ms + var(--dm-sketch-step, 0) * 86ms) backwards;
+  }
+
+  /* Normalized dashes need scaling strokes during the draw. Solid strokes
+     regain the original non-scaling pen width once the keyframes finish. */
+  @keyframes sketch-draw {
+    from {
+      vector-effect: none;
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      vector-effect: none;
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sketch-ink {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

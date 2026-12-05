@@ -88,7 +88,7 @@ class: demo-slide
       <li>Open a link with Vimium C</li>
     </ul>
   </div>
-  <div class="demo-illustration"><SketchArt name="keyboard-browser" tone="dark" /></div>
+  <div class="demo-illustration"><SketchArt name="keyboard" tone="dark" /></div>
 </div>
 
 ---
@@ -233,7 +233,7 @@ class: demo-slide
       <li>Open the published page</li>
     </ul>
   </div>
-  <div class="demo-illustration"><SketchArt name="public-notes" tone="dark" /></div>
+  <div class="demo-illustration"><SketchArt name="flight" tone="dark" /></div>
 </div>
 
 ---

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <g>
+    <path class="dm-notebook-sketch-paper" d="M50 50Q50 46 55 46L216 48Q221 48 221 54L220 160Q220 165 215 165L51 163Q46 163 46 158Z"/>
+    <path class="dm-notebook-sketch-line" pathLength="1" style="--dm-sketch-step:0" d="M50 50Q50 46 55 46L216 48Q221 48 221 54L220 160Q220 165 215 165L51 163Q46 163 46 158Z"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" pathLength="1" style="--dm-sketch-step:1" d="M49 62L220 64M57 54h6m5 0h5m5 0h4"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" pathLength="1" style="--dm-sketch-step:1" d="M60 72L116 73L115 150L59 149ZM124 73L210 74L209 151L124 150Z"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" pathLength="1" style="--dm-sketch-step:2" d="M60 83L115 84m10 0 84 1M69 92h20m-19 7h34m-34 8h24m-25 8h17m-16 9h30"/>
+  </g>
+  <g>
+    <path class="dm-notebook-sketch-paper" d="M103 79Q103 73 110 73L274 76Q280 76 280 83L277 188Q277 194 271 194L106 191Q100 191 100 185Z"/>
+    <path class="dm-notebook-sketch-line" pathLength="1" style="--dm-sketch-step:2" d="M103 79Q103 73 110 73L274 76Q280 76 280 83L277 188Q277 194 271 194L106 191Q100 191 100 185Z"/>
+    <path class="dm-notebook-sketch-wash" style="--dm-sketch-step:3" d="M104 80Q105 75 110 75L273 78Q278 78 278 84L278 94L103 91Z"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" pathLength="1" style="--dm-sketch-step:3" d="M103 92L278 95m-166-12 7 .1m5 0 5 .1m5 0 5 .1m101 1 7 .1m8 0 5 .1m5 0 5 .1"/>
+    <path class="dm-notebook-sketch-wash" style="--dm-sketch-step:4" d="M115 102L183 103L182 181L114 179Z"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" pathLength="1" style="--dm-sketch-step:4" d="M115 102L183 103L182 181L114 179Z"/>
+    <path class="dm-notebook-sketch-line" pathLength="1" style="--dm-sketch-step:4" d="M192 103L267 105L266 139L191 138ZM191 146L266 147L265 182L190 181Z"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" pathLength="1" style="--dm-sketch-step:5" d="M115 112l68 1m10 0 73 2m-75 40 74 1"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" pathLength="1" style="--dm-sketch-step:5" d="M125 124h12m-8 11h16m-20 11h9m-4 11h16m-19 11h9m65-38 12-8 12 7 13-10 13 4m-51 48 8-5 8 1 12-6"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" pathLength="1" style="--dm-sketch-step:6" d="M145 124h19m-13 11h19m-28 11h26m-16 11h12m-21 11h18m74 2h17m-186-1h23m-16 7h16"/>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" pathLength="1" style="--dm-sketch-step:6" d="M124 198Q150 201 171 199m60 2q22 2 45-1m-41 1 4-4m4 5 5-5m3 5 5-5"/>
+  </g>
+  <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" pathLength="1" style="--dm-sketch-step:7" transform="translate(46 171) scale(1.7)" d="M3 7Q11 6 21 7M16 2Q18 5 21 7Q18 9 16 12M21 17Q12 18 3 17M8 12Q5 15 3 17Q5 20 8 22"/>
+</svg>

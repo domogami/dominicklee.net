@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <g class="dm-notebook-sketch-layer dm-notebook-sketch-layer--back">
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" d="M27 188Q63 185 87 189M218 192Q257 187 295 191" pathLength="1" style="--dm-sketch-step:0" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="M47 183l-4 5m11-5-4 5m11-5-4 5m11-5-4 5m11-4-4 5" pathLength="1" style="--dm-sketch-step:0" />
+  </g>
+  <g class="dm-notebook-sketch-layer">
+    <path class="dm-notebook-sketch-paper" d="M44 64 36 175Q96 166 157 189Q221 171 281 179L273 63Q213 52 158 77Q99 52 44 64Z" stroke="none" />
+    <path class="dm-notebook-sketch-line" d="M44 64 36 175Q96 166 157 189Q221 171 281 179L273 63Q213 52 158 77Q99 52 44 64Z" pathLength="1" style="--dm-sketch-step:0" />
+    <path class="dm-notebook-sketch-line" d="M39 172Q99 161 157 184Q218 168 279 175M157 184v5" pathLength="1" style="--dm-sketch-step:1" />
+    <path class="dm-notebook-sketch-paper" d="M45 57Q102 49 158 75L157 182Q99 158 38 170Z" stroke="none" />
+    <path class="dm-notebook-sketch-line" d="M45 57Q102 49 158 75L157 182Q99 158 38 170Z" pathLength="1" style="--dm-sketch-step:1" />
+    <path class="dm-notebook-sketch-paper" d="M158 75Q213 50 270 58L279 171Q214 161 157 182Q153 129 158 75Z" stroke="none" />
+    <path class="dm-notebook-sketch-line" d="M158 75Q213 50 270 58L279 171Q214 161 157 182Q153 129 158 75Z" pathLength="1" style="--dm-sketch-step:1" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" d="M160 80Q156 129 160 175M43 164Q96 154 148 173" pathLength="1" style="--dm-sketch-step:2" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="M163 175Q212 158 274 166" pathLength="1" style="--dm-sketch-step:2" />
+    <text class="dm-notebook-sketch-caption" x="67" y="82" transform="rotate(5 67 82)" style="--dm-sketch-step:2">today</text>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="M66 86Q85 84 109 90" pathLength="1" style="--dm-sketch-step:3" />
+    <path class="dm-notebook-sketch-line" d="M61 100q4-1 9 1l-1 10-10-1Z" pathLength="1" style="--dm-sketch-step:3" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="m61 104 4 4 8-10" pathLength="1" style="--dm-sketch-step:4" />
+    <path class="dm-notebook-sketch-line" d="M82 107q3-5 5-1t4-1q2 6 5 1t5 2q2-3 5 0t4-1q3 1 4 3l9 1" pathLength="1" style="--dm-sketch-step:4" />
+    <path class="dm-notebook-sketch-line" d="M59 121q5-1 10 1l-1 10-10-1Z" pathLength="1" style="--dm-sketch-step:4" />
+    <path class="dm-notebook-sketch-line" d="M80 128q2-5 4-1t3-1q3-5 5 1t5 0q4-3 5 2t5-1q3 1 6 2" pathLength="1" style="--dm-sketch-step:5" />
+    <path class="dm-notebook-sketch-line" d="M57 143q4-1 10 1l-1 10-10-1Z" pathLength="1" style="--dm-sketch-step:5" />
+    <path class="dm-notebook-sketch-line" d="M77 150q4-6 5-1t4-1q2 5 4 0t4 2q3 2 6 0t5 2l12 2" pathLength="1" style="--dm-sketch-step:6" />
+    <text class="dm-notebook-sketch-caption" x="183" y="88" transform="rotate(-6 183 88)" style="--dm-sketch-step:3">small ideas</text>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="M184 96Q208 91 246 93" pathLength="1" style="--dm-sketch-step:4" />
+    <path class="dm-notebook-sketch-line" d="M188 114q5-8 10-7t8 8q3 5-3 11l-1 5-9 1-1-6q-7-5-4-12Z" pathLength="1" style="--dm-sketch-step:4" />
+    <path class="dm-notebook-sketch-line" d="m193 136 9-1m-7 5 5-1M196 118l1 12m-1-12-4-4m5 4 4-5" pathLength="1" style="--dm-sketch-step:5" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="m183 103-4-4m31 8 5-2m-16-7 1-6" pathLength="1" style="--dm-sketch-step:5" />
+    <path class="dm-notebook-sketch-line" d="M221 115q3-6 5-1t5-1q2 5 4 0t4 2l13-1M220 125q3-5 4-1t4-1q2 4 5 0t5 1l12-1M219 137q3-5 5-1t5-1q3 3 5 0l12-1" pathLength="1" style="--dm-sketch-step:6" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" d="M183 151Q216 143 254 147" pathLength="1" style="--dm-sketch-step:7" />
+    <path class="dm-notebook-sketch-line" d="M251 59q-3-16 4-16 6 0 7 12l3 22q1 9-4 9-4 1-5-7l-3-23q0-5 3-5 2-1 3 5l2 21" pathLength="1" style="--dm-sketch-step:6" />
+    <path class="dm-notebook-sketch-wash" d="M137 175 147 179 145 198 140 194 135 197Z" stroke="none" style="--dm-sketch-step:7" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="m137 175 10 4-2 19-5-4-5 3Z" pathLength="1" style="--dm-sketch-step:7" />
+  </g>
+  <g class="dm-notebook-sketch-layer dm-notebook-sketch-layer--front">
+    <path class="dm-notebook-sketch-paper" d="m260 180 7-18 19-54q2-3 5-1l4 2q2 1 1 4l-19 53Z" stroke="none" />
+    <path class="dm-notebook-sketch-line" d="m260 180 7-18 19-54q2-3 5-1l4 2q2 1 1 4l-19 53Z" pathLength="1" style="--dm-sketch-step:7" />
+    <path class="dm-notebook-sketch-line" d="m267 162 10 4m-8-5 19-52m-28 71 2-7m20-55 10 4" pathLength="1" style="--dm-sketch-step:8" />
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="m286 105 2-6q1-4 4-3l3 1q3 1 2 5l-2 6" pathLength="1" style="--dm-sketch-step:8" />
+    <text class="dm-notebook-sketch-caption" x="84" y="218" transform="rotate(-3 84 218)" style="--dm-sketch-step:8">a little room to think.</text>
+    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="M80 204q-9-5-15-5m3-5-4 5 5 4" pathLength="1" style="--dm-sketch-step:8" />
+  </g>
+</svg>
