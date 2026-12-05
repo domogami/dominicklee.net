@@ -237,7 +237,7 @@ class: demo-slide
 </div>
 
 ---
-title: What would you put on one key?
+title: Setup took time. Now I can fly.
 layout: paper
 tone: light
 ---
@@ -245,8 +245,8 @@ tone: light
 <div class="slide-body split">
   <div>
     <div class="slide-heading">
-      <h1>What would you<br/>put on one key?</h1>
-      <p class="lede">Questions and shortcuts to trade.</p>
+      <h1>Setup took time.<br/>Now I can fly.</h1>
+      <p class="lede">My shortcuts and workspaces let me move from writing to browsing to publishing without losing my place.</p>
     </div>
   </div>
   <div class="slide-illustration"><SketchArt name="garden" tone="light" /></div>
