@@ -24,7 +24,7 @@ class: cover-slide
     <h1>My Mac,<br/>remapped</h1>
     <p class="lede">The shortcuts, windows, and notes behind how I work.</p>
   </div>
-  <div class="cover-illustration"><SketchArt name="mac-workflow" /></div>
+  <CoverLaptop />
 </div>
 
 ---

@@ -53,3 +53,47 @@ test('the embedded deck animates when each slide comes into view', async ({
   await expect(coverArt).toHaveCSS('animation-name', 'none');
   await expect(coverInk.first()).toHaveCSS('stroke-dasharray', 'none');
 });
+
+test('the cover switches tiles and makes a window fullscreen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.clock.install();
+  await page.goto('/take-the-stage/');
+  const deck = page.locator('iframe.take-the-stage__deck').contentFrame();
+  const cover = deck.locator(
+    '#slideshow .slidev-page-active .deck-paper[data-slide-visible]'
+  );
+  const windows = cover.locator('.laptop-window');
+  const notes = cover.locator('.laptop-window--notes');
+
+  await expect(windows).toHaveCount(3);
+  await expect(notes).toHaveAttribute('width', '56');
+  await expect(notes).toHaveAttribute('x', '153', { timeout: 9000 });
+  await expect(notes).toHaveAttribute('width', '90');
+  await expect(notes).toHaveAttribute('width', '161', { timeout: 5000 });
+  await expect(notes).toHaveAttribute('x', '85');
+  await expect(cover.locator('.laptop-window--editor')).toHaveAttribute(
+    'opacity',
+    '0'
+  );
+  const fullscreen = await notes
+    .locator('rect')
+    .first()
+    .evaluate((rect) => {
+      const frame = (rect as SVGGraphicsElement).getBBox();
+      return { width: frame.width, height: frame.height };
+    });
+  expect(fullscreen).toEqual({ width: 161, height: 65 });
+
+  await cover.getByRole('button', { name: 'Pause window motion' }).click();
+  await expect(
+    cover.getByRole('button', { name: 'Play window motion' })
+  ).toBeVisible();
+  await page.clock.fastForward(4000);
+  await expect(notes).toHaveAttribute('width', '161');
+  await cover.getByRole('button', { name: 'Play window motion' }).click();
+  await expect(
+    cover.getByRole('button', { name: 'Pause window motion' })
+  ).toBeVisible();
+});
