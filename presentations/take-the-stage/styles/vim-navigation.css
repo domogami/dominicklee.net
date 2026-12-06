@@ -1,0 +1,286 @@
+.deck-paper:has(.vim-navigation) .deck-sheet {
+  padding: 0;
+}
+
+.deck-paper:has(.vim-navigation) .deck-folio {
+  display: none;
+}
+
+.vim-navigation {
+  --vim-canvas: #252b2e;
+  --vim-editor: #1f2628;
+  --vim-frame: #323b3e;
+  --vim-rule: #515d60;
+  --vim-ink: #efe7d7;
+  --vim-secondary: #b6beb1;
+  --vim-accent: #b6cf8e;
+  --vim-line-height: 38px;
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 26px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 44px 67px 54px;
+  background:
+    radial-gradient(ellipse at 84% 11%, #38494482 0%, transparent 53%),
+    radial-gradient(circle at center, #efe7d71f .7px, transparent 1px) 13px 14px / 25px 25px,
+    var(--vim-canvas);
+  color: var(--vim-ink);
+}
+
+.vim-nav-mast,
+.vim-nav-tools {
+  display: flex;
+  align-items: center;
+}
+
+.vim-nav-mast {
+  min-width: 0;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.deck-paper .vim-nav-mast h1 {
+  font-size: 60px;
+  line-height: 1.02;
+  letter-spacing: -.066em;
+}
+
+.vim-nav-tools {
+  flex: none;
+  gap: 15px;
+}
+
+.vim-nav-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vim-secondary);
+  font: 400 14px/1.2 var(--dm-mono);
+  letter-spacing: .035em;
+}
+
+.vim-nav-mode::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vim-accent);
+  content: '';
+}
+
+.deck-paper .vim-nav-tools .sketch-motion-toggle {
+  position: static;
+  width: 35px;
+  height: 35px;
+  border-color: var(--vim-rule);
+  background-color: var(--vim-frame);
+  color: var(--vim-secondary);
+}
+
+.deck-paper .vim-nav-tools .sketch-motion-toggle:hover,
+.deck-paper .vim-nav-tools .sketch-motion-toggle:focus-visible {
+  color: var(--vim-accent);
+}
+
+.vim-nav-editor {
+  display: grid;
+  grid-template-rows: 49px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--vim-rule);
+  border-radius: 9px 12px 8px 7px;
+  background: var(--vim-editor);
+  box-shadow: 5px 7px 0 #151a1b99;
+}
+
+.vim-editor-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--vim-rule);
+  background: var(--vim-frame);
+  color: var(--vim-secondary);
+  font: 400 15px/1.2 var(--dm-mono);
+}
+
+.vim-editor-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vim-editor-dots i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #94a299;
+  border-radius: 50%;
+}
+
+.vim-editor-file {
+  justify-self: center;
+}
+
+.vim-editor-status {
+  justify-self: end;
+  color: var(--vim-accent);
+  white-space: nowrap;
+}
+
+.vim-editor-lines {
+  display: grid;
+  grid-template-columns: 77px minmax(0, 1fr);
+  align-content: center;
+  min-height: 0;
+  padding: 13px 24px 15px 0;
+  font: 400 27px/var(--vim-line-height) var(--dm-mono);
+  font-variant-ligatures: none;
+  font-kerning: none;
+}
+
+.vim-editor-gutter {
+  display: grid;
+  grid-auto-rows: var(--vim-line-height);
+  justify-items: end;
+  padding-right: 17px;
+  color: #8d9e96;
+  font-size: 15px;
+  user-select: none;
+}
+
+.vim-editor-buffer {
+  position: relative;
+  min-width: 0;
+}
+
+.vim-editor-buffer::before {
+  position: absolute;
+  inset: 0 auto 0 -8px;
+  width: 1px;
+  background: #3c4a4b;
+  content: '';
+  pointer-events: none;
+}
+
+.vim-editor-line {
+  height: var(--vim-line-height);
+  white-space: pre;
+}
+
+.vim-editor-caret {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--vim-row) * var(--vim-line-height));
+  left: calc(var(--vim-column) * 1ch);
+  width: 1ch;
+  height: var(--vim-line-height);
+  isolation: isolate;
+  color: #1d281e;
+  text-align: center;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.vim-editor-caret::before {
+  position: absolute;
+  inset: 3px 0;
+  z-index: -1;
+  border-radius: 2px;
+  background: var(--vim-accent);
+  box-shadow: 0 0 14px #b6cf8e50;
+  content: '';
+}
+
+.vim-nav-controls {
+  min-width: 0;
+}
+
+.vim-nav-key-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vim-nav-key {
+  display: grid;
+  grid-template:
+    'letter arrow' 40px
+    'letter label' 36px / 76px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 17px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--vim-secondary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.vim-nav-key:focus-visible {
+  outline: 2px solid var(--vim-accent);
+  outline-offset: 6px;
+}
+
+.vim-nav-key kbd {
+  display: grid;
+  grid-area: letter;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #697879;
+  border-radius: 8px 8px 9px 7px;
+  background: linear-gradient(172deg, #405051, #334041 80%);
+  box-shadow: 0 5px 0 #151b1d, 0 6px 0 #515d60, inset 0 1px #a3ad9e36;
+  color: var(--vim-ink);
+  font: 500 49px/.95 var(--dm-mono);
+  place-items: center;
+}
+
+.vim-nav-key-arrow {
+  grid-area: arrow;
+  align-self: end;
+  color: var(--vim-ink);
+  font: 400 32px/1 var(--dm-mono);
+}
+
+.vim-nav-key-label {
+  grid-area: label;
+  margin-top: 5px;
+  font: 500 22px/1.2 var(--dm-body);
+}
+
+.vim-nav-key:hover kbd {
+  border-color: #a5b49c;
+}
+
+.vim-nav-key[data-active] {
+  color: var(--vim-accent);
+}
+
+.vim-nav-key[data-active] kbd {
+  transform: translateY(3px);
+  border-color: #d2e0b7;
+  background: linear-gradient(175deg, #c4d9a6, var(--vim-accent) 82%);
+  box-shadow: 0 2px 0 #16201a, 0 3px 0 #83996d, inset 0 1px #f2f7ddad;
+  color: #233025;
+}
+
+.vim-nav-key[data-active] .vim-nav-key-arrow {
+  color: var(--vim-accent);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .vim-editor-caret {
+    transition:
+      left 190ms cubic-bezier(.22, 1, .36, 1),
+      top 190ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .vim-nav-key kbd {
+    transition: transform 160ms cubic-bezier(.22, 1, .36, 1), color 100ms ease-out;
+  }
+}

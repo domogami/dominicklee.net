@@ -22,13 +22,13 @@ class: cover-slide
     <CoverSignature />
     <p class="eyebrow">A tour of my Mac setup</p>
     <h1>My Mac,<br/>remapped</h1>
-    <p class="lede">The shortcuts, windows, and notes behind how I work.</p>
+    <p class="lede">My optimized workflow, windows, vim, and notes</p>
   </div>
   <CoverLaptop />
 </div>
 
 ---
-title: My workflow at a glance
+title: My Over-Engineered Workflow
 layout: paper
 tone: light
 ---
@@ -36,10 +36,10 @@ tone: light
 <div class="slide-body split">
   <div>
     <div class="slide-heading">
-      <h1>My workflow at a glance</h1>
+      <h1>My workflow</h1>
     </div>
     <ul class="demo-list">
-      <li><strong>Edit and browse</strong> with the keyboard</li>
+      <li><strong>Eliminate the mouse!</strong> Keyboard is all I need</li>
       <li><strong>Arrange windows</strong> and see what’s running</li>
       <li><strong>Write in Obsidian</strong> and share selected notes</li>
     </ul>
@@ -75,7 +75,15 @@ tone: hybrid
 </SlideIdle>
 
 ---
-title: An edit and a link
+title: Vim navigation
+layout: paper
+tone: dark
+---
+
+<VimNavigation />
+
+---
+title: VIM ALL THE THINGS
 layout: paper
 tone: dark
 class: demo-slide
@@ -84,9 +92,9 @@ class: demo-slide
 <div class="slide-body demo-grid">
   <div class="demo-copy">
     <p class="eyebrow"><span class="cue-dot"></span> Screen share</p>
-    <h1>An edit and a link</h1>
+    <h1>VIM ALL THE THINGS</h1>
     <ul class="demo-list">
-      <li>Change a word in Vim</li>
+      <li>Scroll with Vim</li>
       <li>Open a link with Vimium C</li>
     </ul>
   </div>
@@ -96,14 +104,14 @@ class: demo-slide
 </div>
 
 ---
-title: Windows and the menu bar
+title: Window Managment is Cool :O
 layout: paper
 tone: light
 ---
 
 <SlideIdle class="slide-body card-idle-motion">
   <div class="slide-heading">
-    <h1>Windows and the menu bar</h1>
+    <h1>Window Managment is Cool :O</h1>
     <p class="lede">AeroSpace places the windows. SketchyBar shows what I want to see.</p>
   </div>
   <div class="tool-grid">
@@ -256,7 +264,7 @@ class: demo-slide
 </div>
 
 ---
-title: Setup took time. Now I can fly.
+title: Why spend 6 minutes when you can spend 6 hours
 layout: paper
 tone: light
 ---
@@ -264,8 +272,8 @@ tone: light
 <div class="slide-body split">
   <div>
     <div class="slide-heading">
-      <h1>Setup took time.<br/>Now I can fly.</h1>
-      <p class="lede">My shortcuts and workspaces let me move from writing to browsing to publishing without losing my place.</p>
+      <h1>Why spend 6 minutes... <br/>When you can spend 6 hours</h1>
+      <p class="lede">It's fun to go down customiztion rabbitholes and optimizing every workflow! I would highly recommend</p>
     </div>
   </div>
   <SlideIdle class="slide-illustration animated-illustration">

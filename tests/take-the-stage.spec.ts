@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// The deck only animates while the browser tab is visible.
+test.describe.configure({ mode: 'default' });
+
 test.use({
   reducedMotion: 'no-preference',
   viewport: { width: 1100, height: 430 },
@@ -98,12 +101,12 @@ test('the cover switches tiles and makes a window fullscreen', async ({
   ).toBeVisible();
 });
 
-test('each slide after the cover runs its own pausable idle motion', async ({
+test('the paper sketches and cards run pausable idle motion', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/take-the-stage/deck/#/2');
-  for (const number of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+  for (const number of [2, 3, 5, 6, 7, 8, 9, 10, 11, 12]) {
     await page.evaluate((slide) => {
       location.hash = '/' + slide;
     }, number);
@@ -132,4 +135,51 @@ test('each slide after the cover runs its own pausable idle motion', async ({
   await expect(
     active.getByRole('button', { name: 'Pause illustration motion' })
   ).toHaveCount(0);
+});
+
+test('Vim navigation demonstrates each direction and responds to the movement keys', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/take-the-stage/deck/#/4');
+  const slide = page.locator(
+    '#slideshow .slidev-page-active[data-slidev-no="4"]'
+  );
+  const diagram = slide.locator(
+    '.deck-paper[data-slide-visible] .vim-navigation'
+  );
+  const cursor = diagram.locator('.vim-editor-caret');
+
+  await expect(
+    diagram.getByRole('heading', { name: 'Vim navigation' })
+  ).toBeVisible();
+  for (const [key, direction, row, column] of [
+    ['h', 'left', '2', '9'],
+    ['j', 'down', '3', '9'],
+    ['k', 'up', '2', '9'],
+    ['l', 'right', '2', '10'],
+  ]) {
+    const button = diagram.getByRole('button', {
+      name: `${key}, move ${direction}`,
+    });
+    await expect(button).toHaveAttribute('data-active', '');
+    await expect(cursor).toHaveAttribute('data-row', row);
+    await expect(cursor).toHaveAttribute('data-column', column);
+  }
+
+  await page.keyboard.press('j');
+  await expect(cursor).toHaveAttribute('data-row', '3');
+  await expect(
+    diagram.getByRole('button', { name: 'Play Vim demo' })
+  ).toBeVisible();
+  await diagram.getByRole('button', { name: 'l, move right' }).click();
+  await expect(cursor).toHaveAttribute('data-column', '11');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(
+    diagram.getByRole('button', { name: 'Play Vim demo' })
+  ).toHaveCount(0);
+  await page.keyboard.press('k');
+  await expect(cursor).toHaveAttribute('data-row', '2');
+  await expect(cursor).toHaveCSS('transition-duration', '0s');
 });
