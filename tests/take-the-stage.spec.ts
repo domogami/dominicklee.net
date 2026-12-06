@@ -97,3 +97,39 @@ test('the cover switches tiles and makes a window fullscreen', async ({
     cover.getByRole('button', { name: 'Pause window motion' })
   ).toBeVisible();
 });
+
+test('each slide after the cover runs its own pausable idle motion', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/take-the-stage/deck/#/2');
+  for (const number of [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+    await page.evaluate((slide) => {
+      location.hash = '/' + slide;
+    }, number);
+    const active = page.locator(
+      `#slideshow .slidev-page-active[data-slidev-no="${number}"] .deck-paper[data-slide-visible]`
+    );
+    const part = active.locator('[data-idle-part]').first();
+    await expect(part).toBeAttached();
+    await expect(part).not.toHaveCSS('animation-name', 'none');
+    await expect(part).toHaveCSS('animation-play-state', 'running');
+  }
+
+  const active = page.locator('#slideshow .slidev-page-active');
+  const motion = active.locator('[data-idle-part]').first();
+  await active
+    .getByRole('button', { name: 'Pause illustration motion' })
+    .click();
+  await expect(motion).toHaveCSS('animation-play-state', 'paused');
+  await active
+    .getByRole('button', { name: 'Play illustration motion' })
+    .click();
+  await expect(motion).toHaveCSS('animation-play-state', 'running');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(motion).toHaveCSS('animation-name', 'none');
+  await expect(
+    active.getByRole('button', { name: 'Pause illustration motion' })
+  ).toHaveCount(0);
+});

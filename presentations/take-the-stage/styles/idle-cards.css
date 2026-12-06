@@ -1,0 +1,118 @@
+.deck-paper .card-idle-motion .sketch-motion-toggle {
+  right: 64px;
+  bottom: 46px;
+}
+
+.deck-paper[data-tone="hybrid"] .card-idle-motion .sketch-motion-toggle {
+  right: 53px;
+  bottom: 17px;
+}
+
+.card-idle-cue {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 69px;
+  height: 36px;
+  fill: none;
+  stroke: var(--dm-muted);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.card-idle-cue[data-cue="publish"] {
+  top: auto;
+  bottom: 6px;
+  right: 11px;
+  width: 48px;
+  height: 25px;
+}
+
+.card-idle-cue :is(.idle-tile--first, .idle-bar-focus, .idle-watch-hand, .idle-meter-hand, .idle-paper-glint) {
+  stroke: var(--dm-accent);
+}
+
+.idle-tile {
+  fill: var(--dm-raised);
+}
+
+.idle-bar-focus {
+  fill: var(--dm-sage);
+}
+
+.card-idle-motion .paper-card:nth-child(2) {
+  --idle-card-offset: .5s;
+}
+
+.card-idle-motion .paper-card:nth-child(3) {
+  --idle-card-offset: 1s;
+}
+
+.card-idle-motion .paper-card:nth-child(4) {
+  --idle-card-offset: 1.5s;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .deck-paper[data-slide-visible] .card-idle-motion kbd[data-idle-part] {
+    animation: deck-key-tap 7.8s ease calc(var(--illustration-idle-delay) + var(--idle-card-offset, 0s)) infinite;
+  }
+
+  .deck-paper[data-slide-visible] .card-idle-motion .idle-key-last {
+    animation-delay: calc(var(--illustration-idle-delay) + 1s);
+  }
+
+  .deck-paper[data-slide-visible] .card-idle-motion .idle-tile {
+    animation: deck-tile-swap 9s cubic-bezier(.22, .8, .24, 1) var(--illustration-idle-delay) infinite;
+  }
+
+  .idle-tile--first { --tile-shift: 26px; }
+  .idle-tile--second { --tile-shift: -26px; }
+
+  .deck-paper[data-slide-visible] .card-idle-motion .idle-bar-focus {
+    animation: deck-status-step 9s cubic-bezier(.22, .8, .24, 1) var(--illustration-idle-delay) infinite;
+  }
+
+  .deck-paper[data-slide-visible] .card-idle-motion :is(.idle-watch-hand, .idle-meter-hand) {
+    animation: deck-meter-sweep 8.6s ease-in-out calc(var(--illustration-idle-delay) + var(--idle-card-offset, 0s)) infinite;
+  }
+
+  .idle-watch-hand { transform-origin: 43px 18px; --meter-sweep: 68deg; }
+  .idle-meter-hand { transform-origin: 43px 24px; --meter-sweep: 58deg; }
+
+  .deck-paper[data-slide-visible] .card-idle-motion .idle-paper-glint {
+    animation: deck-note-send 9s ease calc(var(--illustration-idle-delay) + var(--idle-card-offset, 0s)) infinite;
+  }
+
+  @keyframes deck-key-tap {
+    0%, 9%, 18%, 29%, 100% { transform: translateY(0); }
+    12%, 22% {
+      transform: translateY(2px);
+      background: var(--dm-sage);
+      box-shadow: 0 0 0 var(--dm-border);
+    }
+  }
+
+  @keyframes deck-tile-swap {
+    0%, 12%, 49%, 100% { transform: translateX(0); }
+    18%, 43% { transform: translateX(var(--tile-shift)); }
+  }
+
+  @keyframes deck-status-step {
+    0%, 12%, 52%, 100% { transform: translateX(0); }
+    18%, 28% { transform: translateX(13px); }
+    34%, 45% { transform: translateX(27px); }
+  }
+
+  @keyframes deck-meter-sweep {
+    0%, 11%, 53%, 100% { transform: rotate(0); }
+    27%, 36% { transform: rotate(var(--meter-sweep)); }
+  }
+
+  @keyframes deck-note-send {
+    0%, 13%, 44%, 100% { transform: translateX(0); opacity: .6; }
+    23% { transform: translateX(5px); opacity: 1; }
+    32% { transform: translateX(8px); opacity: 0; }
+  }
+}

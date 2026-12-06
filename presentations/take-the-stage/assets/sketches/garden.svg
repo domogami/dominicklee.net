@@ -2,7 +2,9 @@
   <g class="dm-notebook-sketch-layer dm-notebook-sketch-layer--back">
     <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" d="M52 192q40-4 69 1m98-1q27-5 50-2" pathLength="1" style="--dm-sketch-step:0" />
     <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="m87 190 6 3m0-5 8 5m-1-5 9 5m-2-5 9 5m-1-5 9 5" pathLength="1" style="--dm-sketch-step:0" />
-    <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="m237 68 2-9m-7 5 10-1m-14 21 3-4m-22-37 1-6m-3 3 6-1" pathLength="1" style="--dm-sketch-step:6" />
+    <g class="idle-garden-spark" data-idle-part="">
+      <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="m237 68 2-9m-7 5 10-1m-14 21 3-4m-22-37 1-6m-3 3 6-1" pathLength="1" style="--dm-sketch-step:6" />
+    </g>
   </g>
   <g class="dm-notebook-sketch-layer">
     <path class="dm-notebook-sketch-paper" d="m69 171 123-25 56 15-56 27Z" stroke="none" />
@@ -18,14 +20,18 @@
     <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="m102 173 15 2-5 19-6-5-8 3Z" pathLength="1" style="--dm-sketch-step:4" />
   </g>
   <g class="dm-notebook-sketch-layer dm-notebook-sketch-layer--front">
-    <path class="dm-notebook-sketch-line" d="M161 140C164 119 155 103 164 79Q173 59 169 47" pathLength="1" style="--dm-sketch-step:3" />
-    <path class="dm-notebook-sketch-wash" d="M158 108Q126 114 111 81Q142 76 158 108Z" stroke="none" style="--dm-sketch-step:4" />
-    <path class="dm-notebook-sketch-line" d="M158 108Q126 114 111 81Q142 76 158 108ZM115 85q22 9 43 23" pathLength="1" style="--dm-sketch-step:4" />
-    <path class="dm-notebook-sketch-wash" d="M163 88Q166 62 195 51Q201 75 163 88Z" stroke="none" style="--dm-sketch-step:5" />
-    <path class="dm-notebook-sketch-line" d="M163 88Q166 62 195 51Q201 75 163 88ZM163 88q16-13 28-30" pathLength="1" style="--dm-sketch-step:5" />
-    <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="m179 72 0-7m1 7 7 0m-48 28-1-8m3 9-10-1" pathLength="1" style="--dm-sketch-step:6" />
-    <path class="dm-notebook-sketch-wash" d="M169 66Q145 65 143 38Q167 40 169 66Z" stroke="none" style="--dm-sketch-step:5" />
-    <path class="dm-notebook-sketch-line" d="M169 66Q145 65 143 38Q167 40 169 66ZM169 66q-12-13-21-23" pathLength="1" style="--dm-sketch-step:5" />
+    <g class="idle-garden-stem" data-idle-part="">
+      <path class="dm-notebook-sketch-line" d="M161 140C164 119 155 103 164 79Q173 59 169 47" pathLength="1" style="--dm-sketch-step:3" />
+      <path class="dm-notebook-sketch-wash" d="M158 108Q126 114 111 81Q142 76 158 108Z" stroke="none" style="--dm-sketch-step:4" />
+      <path class="dm-notebook-sketch-line" d="M158 108Q126 114 111 81Q142 76 158 108ZM115 85q22 9 43 23" pathLength="1" style="--dm-sketch-step:4" />
+      <path class="dm-notebook-sketch-wash" d="M163 88Q166 62 195 51Q201 75 163 88Z" stroke="none" style="--dm-sketch-step:5" />
+      <path class="dm-notebook-sketch-line" d="M163 88Q166 62 195 51Q201 75 163 88ZM163 88q16-13 28-30" pathLength="1" style="--dm-sketch-step:5" />
+      <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="m179 72 0-7m1 7 7 0m-48 28-1-8m3 9-10-1" pathLength="1" style="--dm-sketch-step:6" />
+      <g class="idle-garden-crown" data-idle-part="">
+        <path class="dm-notebook-sketch-wash" d="M169 66Q145 65 143 38Q167 40 169 66Z" stroke="none" style="--dm-sketch-step:5" />
+        <path class="dm-notebook-sketch-line" d="M169 66Q145 65 143 38Q167 40 169 66ZM169 66q-12-13-21-23" pathLength="1" style="--dm-sketch-step:5" />
+      </g>
+    </g>
     <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" d="M154 140q7 4 14-1m-30-16-4-4m44 12 7-3" pathLength="1" style="--dm-sketch-step:6" />
     <text class="dm-notebook-sketch-caption" x="54" y="218" transform="rotate(-3 54 218)" style="--dm-sketch-step:7">good things take tending.</text>
     <path class="dm-notebook-sketch-line dm-notebook-sketch-accent" d="M236 203q10-4 13-15m-7 3 7-5 3 8" pathLength="1" style="--dm-sketch-step:8" />

@@ -1,0 +1,122 @@
+/* Move the original SVG groups after the ink has settled. Individual paths
+   keep their own entrance animation and their final, solid strokes. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .animated-illustration :is(.idle-notebook-pen, .idle-notebook-check, .idle-notebook-spark) {
+    --notes-idle-period: 8.6s;
+  }
+
+  .animated-illustration :is(.idle-flight-plane, .idle-flight-marks) {
+    --notes-idle-period: 9.6s;
+  }
+
+  .animated-illustration :is(.idle-garden-stem, .idle-garden-crown, .idle-garden-spark) {
+    --notes-idle-period: 10.4s;
+  }
+
+  .animated-illustration .idle-notebook-pen {
+    --notes-idle-effect: notebook-pen;
+    --notes-idle-pivot: 260px 180px;
+  }
+
+  .animated-illustration .idle-notebook-check {
+    --notes-idle-effect: notebook-check;
+    --notes-idle-pivot: 67px 104px;
+  }
+
+  .animated-illustration .idle-notebook-spark {
+    --notes-idle-effect: notebook-spark;
+    --notes-idle-pivot: 198px 113px;
+  }
+
+  .animated-illustration .idle-flight-plane {
+    --notes-idle-effect: flight-glide;
+    --notes-idle-pivot: 207px 97px;
+  }
+
+  .animated-illustration .idle-flight-marks {
+    --notes-idle-effect: flight-marks;
+    --notes-idle-pivot: 268px 46px;
+  }
+
+  .animated-illustration .idle-garden-stem {
+    --notes-idle-effect: garden-tend;
+    --notes-idle-pivot: 161px 140px;
+  }
+
+  .animated-illustration .idle-garden-crown {
+    --notes-idle-effect: garden-unfurl;
+    --notes-idle-pivot: 169px 66px;
+  }
+
+  .animated-illustration .idle-garden-spark {
+    --notes-idle-effect: garden-spark;
+    --notes-idle-pivot: 222px 69px;
+  }
+
+  .deck-paper[data-slide-visible] .animated-illustration :is(
+    .idle-notebook-pen, .idle-notebook-check, .idle-notebook-spark,
+    .idle-flight-plane, .idle-flight-marks,
+    .idle-garden-stem, .idle-garden-crown, .idle-garden-spark
+  ) {
+    transform-box: view-box;
+    transform-origin: var(--notes-idle-pivot);
+    animation-name: var(--notes-idle-effect);
+    animation-duration: var(--notes-idle-period);
+    animation-delay: var(--illustration-idle-delay, 2.4s);
+    animation-timing-function: cubic-bezier(.34, .06, .25, 1);
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes notebook-pen {
+    0%, 7%, 43%, 100% { transform: none; }
+    19% { transform: translate(-5px, -6px) rotate(-7deg); }
+    27% { transform: translate(-7px, -2px) rotate(-4deg); }
+    32% { transform: translate(-6px, 0) rotate(2deg); }
+  }
+
+  @keyframes notebook-check {
+    0%, 24%, 42%, 100% { opacity: 1; transform: none; }
+    28% { opacity: .55; transform: scale(.82); }
+    33% { opacity: 1; transform: scale(1.14) rotate(-6deg); }
+  }
+
+  @keyframes notebook-spark {
+    0%, 34%, 56%, 100% { opacity: 1; transform: none; }
+    41% { opacity: .68; transform: scale(.88); }
+    47% { opacity: 1; transform: scale(1.13); }
+  }
+
+  @keyframes flight-glide {
+    0%, 6%, 65%, 100% { transform: none; }
+    15% { transform: translate(-5px, 3px) rotate(3deg); }
+    32% { transform: translate(17px, -13px) rotate(-6deg); }
+    46% { transform: translate(20px, -7px) rotate(-1deg); }
+    57% { transform: translate(5px, 1px) rotate(2deg); }
+  }
+
+  @keyframes flight-marks {
+    0%, 10%, 53%, 100% { opacity: 1; transform: none; }
+    19% { opacity: .58; transform: translate(-2px, 2px) scale(.87); }
+    33% { opacity: 1; transform: translate(2px, -2px) scale(1.13); }
+  }
+
+  @keyframes garden-tend {
+    0%, 7%, 62%, 100% { transform: none; }
+    20% { transform: rotate(-3deg) scaleY(.98); }
+    34% { transform: rotate(5deg) scaleY(1.085); }
+    49% { transform: rotate(-1.5deg) scaleY(1.025); }
+  }
+
+  @keyframes garden-unfurl {
+    0%, 15%, 60%, 100% { transform: none; }
+    26% { transform: rotate(-7deg) scale(.95); }
+    40% { transform: rotate(8deg) scale(1.05); }
+    51% { transform: rotate(-2deg); }
+  }
+
+  @keyframes garden-spark {
+    0%, 26%, 53%, 100% { opacity: 1; transform: none; }
+    33% { opacity: .7; transform: scale(.85); }
+    40% { opacity: 1; transform: scale(1.16); }
+  }
+}

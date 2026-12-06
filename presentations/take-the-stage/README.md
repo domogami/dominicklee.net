@@ -6,7 +6,7 @@ Edit `slides.md` to update the public slides. Keep personal presenter notes in y
 
 The paper layout starts entrance motion when the active slide is at least half in view. Use `v-click` in the slide source for reveals you want to advance manually.
 
-SVGs in `assets/sketches` draw their ink paths using the same visibility trigger. Set `--dm-sketch-step` on a path to control when it starts drawing.
+SVGs in `assets/sketches` draw their ink paths using the same visibility trigger. Set `--dm-sketch-step` on a path to control when it starts drawing. Each slide begins its idle loop after the entrance animation, with a pause control beside the artwork or cards.
 
 ```sh
 npm ci

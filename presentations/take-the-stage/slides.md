@@ -44,7 +44,9 @@ tone: light
       <li><strong>Write in Obsidian</strong> and share selected notes</li>
     </ul>
   </div>
-  <div class="slide-illustration"><SketchArt name="compass" tone="light" /></div>
+  <SlideIdle class="slide-illustration animated-illustration">
+    <SketchArt name="compass" tone="light" />
+  </SlideIdle>
 </div>
 
 ---
@@ -53,7 +55,7 @@ layout: paper
 tone: hybrid
 ---
 
-<div class="slide-body">
+<SlideIdle class="slide-body card-idle-motion">
   <div class="slide-heading">
     <h1>Vim in the editor and browser</h1>
     <p class="lede">The same keyboard habits in two places.</p>
@@ -62,15 +64,15 @@ tone: hybrid
     <article class="paper-card">
       <div class="tool-lockup"><ToolMark name="vim" /><h2>Vim</h2></div>
       <p>Move through text and edit whole phrases.</p>
-      <p><kbd>ciw</kbd> changes the word under the cursor.</p>
+      <p><kbd data-idle-part>ciw</kbd> changes the word under the cursor.</p>
     </article>
     <article class="paper-card" v-click>
       <div class="tool-lockup"><ToolMark name="vimium" /><h2>Vimium C</h2></div>
       <p>Follow links and find open tabs.</p>
-      <p><kbd>f</kbd> shows link hints. <kbd>T</kbd> searches tabs.</p>
+      <p><kbd data-idle-part>f</kbd> shows link hints. <kbd class="idle-key-last" data-idle-part>T</kbd> searches tabs.</p>
     </article>
   </div>
-</div>
+</SlideIdle>
 
 ---
 title: An edit and a link
@@ -88,7 +90,9 @@ class: demo-slide
       <li>Open a link with Vimium C</li>
     </ul>
   </div>
-  <div class="demo-illustration"><SketchArt name="keyboard" tone="dark" /></div>
+  <SlideIdle class="demo-illustration animated-illustration">
+    <SketchArt name="keyboard" tone="dark" />
+  </SlideIdle>
 </div>
 
 ---
@@ -97,7 +101,7 @@ layout: paper
 tone: light
 ---
 
-<div class="slide-body">
+<SlideIdle class="slide-body card-idle-motion">
   <div class="slide-heading">
     <h1>Windows and the menu bar</h1>
     <p class="lede">AeroSpace places the windows. SketchyBar shows what I want to see.</p>
@@ -105,14 +109,16 @@ tone: light
   <div class="tool-grid">
     <article class="paper-card">
       <div class="tool-lockup"><ToolMark name="aerospace" /><h2>AeroSpace</h2></div>
+      <CardIdleCue name="tiles" />
       <p>Tile windows and switch workspaces with shortcuts.</p>
     </article>
     <article class="paper-card" v-click>
       <div class="tool-lockup"><ToolMark name="sketchybar" /><h2>SketchyBar</h2></div>
+      <CardIdleCue name="bar" />
       <p>Give workspace context and system stats a place in the menu bar.</p>
     </article>
   </div>
-</div>
+</SlideIdle>
 
 ---
 title: My desktop in motion
@@ -131,7 +137,9 @@ class: demo-slide
       <li>Read the menu bar</li>
     </ul>
   </div>
-  <div class="demo-illustration"><SketchArt name="window-tiles" tone="dark" /></div>
+  <SlideIdle class="demo-illustration animated-illustration">
+    <SketchArt name="window-tiles" tone="dark" />
+  </SlideIdle>
 </div>
 
 ---
@@ -140,7 +148,7 @@ layout: paper
 tone: hybrid
 ---
 
-<div class="slide-body">
+<SlideIdle class="slide-body card-idle-motion">
   <div class="slide-heading">
     <p class="eyebrow">Example metrics</p>
     <h1>What I can measure</h1>
@@ -149,20 +157,23 @@ tone: hybrid
     <article class="paper-card">
       <p class="stat-value">—</p>
       <h2>Workspace setup</h2>
+      <CardIdleCue name="clock" />
       <p>Seconds to get two apps ready.</p>
     </article>
     <article class="paper-card">
       <p class="stat-value">—</p>
       <h2>Note lookup</h2>
+      <CardIdleCue name="clock" />
       <p>Seconds to open a known note.</p>
     </article>
     <article class="paper-card">
       <p class="stat-value">—</p>
       <h2>System reading</h2>
+      <CardIdleCue name="meter" />
       <p>CPU usage during the demo.</p>
     </article>
   </div>
-</div>
+</SlideIdle>
 
 ---
 title: Where I keep my notes
@@ -182,7 +193,9 @@ tone: light
       <li>One link that helps me find the thread</li>
     </ul>
   </div>
-  <div class="slide-illustration"><SketchArt name="notebook" tone="light" /></div>
+  <SlideIdle class="slide-illustration animated-illustration">
+    <SketchArt name="notebook" tone="light" />
+  </SlideIdle>
 </div>
 
 ---
@@ -191,7 +204,7 @@ layout: paper
 tone: hybrid
 ---
 
-<div class="slide-body">
+<SlideIdle class="slide-body card-idle-motion">
   <div class="slide-heading">
     <h1>How selected notes go public</h1>
     <p class="lede">My Obsidian plugin works with GitHub Actions to publish the notes I choose.</p>
@@ -199,22 +212,26 @@ tone: hybrid
   <ol class="pipeline">
     <li class="paper-card">
       <h2>Obsidian vault</h2>
+      <CardIdleCue name="publish" />
       <p>I choose what to share.</p>
     </li>
     <li class="paper-card" v-click>
       <h2>My plugin</h2>
+      <CardIdleCue name="publish" />
       <p>Handles the selected notes.</p>
     </li>
     <li class="paper-card" v-click>
       <h2>GitHub Actions <ToolMark name="actions" /></h2>
+      <CardIdleCue name="publish" />
       <p>Runs the publishing workflow.</p>
     </li>
     <li class="paper-card" v-click>
       <h2>Public site</h2>
+      <CardIdleCue name="publish" />
       <p>Readers get a page they can open.</p>
     </li>
   </ol>
-</div>
+</SlideIdle>
 
 ---
 title: One note, from vault to web
@@ -233,7 +250,9 @@ class: demo-slide
       <li>Open the published page</li>
     </ul>
   </div>
-  <div class="demo-illustration"><SketchArt name="flight" tone="dark" /></div>
+  <SlideIdle class="demo-illustration animated-illustration">
+    <SketchArt name="flight" tone="dark" />
+  </SlideIdle>
 </div>
 
 ---
@@ -249,5 +268,7 @@ tone: light
       <p class="lede">My shortcuts and workspaces let me move from writing to browsing to publishing without losing my place.</p>
     </div>
   </div>
-  <div class="slide-illustration"><SketchArt name="garden" tone="light" /></div>
+  <SlideIdle class="slide-illustration animated-illustration">
+    <SketchArt name="garden" tone="light" />
+  </SlideIdle>
 </div>

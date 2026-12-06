@@ -18,12 +18,32 @@
       <path class="dm-notebook-sketch-line" d="m105 1 16 0 0 14-16 0Zm21 0 16 0 0 14-16 0Zm21 0 16 0 0 14-16 0Zm21 0 16 0 0 14-16 0Z" pathLength="1" style="--dm-sketch-step:4" />
       <path class="dm-notebook-sketch-line" d="m0 23 25 0 0 15-25 0Zm30 0 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Z" pathLength="1" style="--dm-sketch-step:4" />
       <path class="dm-notebook-sketch-line" d="m96 23 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Zm24 0 35 0 0 15-35 0Z" pathLength="1" style="--dm-sketch-step:4" />
-      <path class="dm-notebook-sketch-line" d="m0 45 30 0 0 15-30 0Zm35 0 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Z" pathLength="1" style="--dm-sketch-step:5" />
-      <path class="dm-notebook-sketch-line" d="m101 45 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Zm22 0 32 0 0 15-32 0Z" pathLength="1" style="--dm-sketch-step:5" />
+      <path class="dm-notebook-sketch-line" d="m0 45 30 0 0 15-30 0Zm35 0 17 0 0 15-17 0Zm22 0 17 0 0 15-17 0Z" pathLength="1" style="--dm-sketch-step:5" />
+      <path class="dm-notebook-sketch-line" d="m145 45 17 0 0 15-17 0Zm22 0 32 0 0 15-32 0Z" pathLength="1" style="--dm-sketch-step:5" />
+      <g class="idle-keycap idle-keycap--1" data-idle-part="">
+        <g class="idle-key-feedback" data-idle-part="">
+          <path class="dm-notebook-sketch-wash" stroke="none" style="--dm-sketch-step:5" d="M81 47h13v11h-13Z" />
+        </g>
+        <path class="dm-notebook-sketch-line" d="M79 45h17v15h-17Z" pathLength="1" style="--dm-sketch-step:5" />
+      </g>
+      <g class="idle-keycap idle-keycap--2" data-idle-part="">
+        <g class="idle-key-feedback" data-idle-part="">
+          <path class="dm-notebook-sketch-wash" stroke="none" style="--dm-sketch-step:5" d="M103 47h13v11h-13Z" />
+        </g>
+        <path class="dm-notebook-sketch-line" d="M101 45h17v15h-17Z" pathLength="1" style="--dm-sketch-step:5" />
+        <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="M108 53h4" pathLength="1" style="--dm-sketch-step:7" />
+      </g>
+      <g class="idle-keycap idle-keycap--3" data-idle-part="">
+        <g class="idle-key-feedback" data-idle-part="">
+          <path class="dm-notebook-sketch-wash" stroke="none" style="--dm-sketch-step:5" d="M125 47h13v11h-13Z" />
+        </g>
+        <path class="dm-notebook-sketch-line" d="M123 45h17v15h-17Z" pathLength="1" style="--dm-sketch-step:5" />
+        <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="M130 53h4" pathLength="1" style="--dm-sketch-step:7" />
+      </g>
       <path class="dm-notebook-sketch-line" d="m0 67 41 0 0 14-41 0Zm46 0 17 0 0 14-17 0Zm22 0 17 0 0 14-17 0Zm22 0 17 0 0 14-17 0Zm22 0 17 0 0 14-17 0Zm22 0 17 0 0 14-17 0Zm22 0 21 0 0 14-21 0Zm26 0 17 0 0 14-17 0Z" pathLength="1" style="--dm-sketch-step:5" />
       <path class="dm-notebook-sketch-line" d="m0 86 23 0 0 15-23 0Zm28 0 22 0 0 15-22 0Zm27 0 94 0 0 15-94 0Zm99 0 18 0 0 15-18 0Zm23 0 22 0 0 15-22 0Z" pathLength="1" style="--dm-sketch-step:6" />
       <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="m5 9 6 0m-5-3 4 0m39 2 4-1m17 1 4 0m40 0 4 0m18-1 4 0m19 0 4 0m-140 23 10 0m18 0 4 0m62 0 4 0m41 0 4 0m23 0 9 0" pathLength="1" style="--dm-sketch-step:6" />
-      <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="m11 53 13 0m40 0 4 0m40 0 4 0m18 0 4 0m48 0 7 0m-172 21 15 0m42 0 4 0m62 0 4 0m21 0 4 0m22 0 4 0m-144 20 8 0m25 0 8 0m30 0 51 0m52 0 7 0" pathLength="1" style="--dm-sketch-step:7" />
+      <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="m11 53 13 0m40 0 4 0m114 0 7 0m-172 21 15 0m42 0 4 0m62 0 4 0m21 0 4 0m22 0 4 0m-144 20 8 0m25 0 8 0m30 0 51 0m52 0 7 0" pathLength="1" style="--dm-sketch-step:7" />
       <path class="dm-notebook-sketch-line dm-notebook-sketch-muted" d="m59 98 87 0m-142 1 15 0m138 0 12 0m11 0 15 0" pathLength="1" style="--dm-sketch-step:7" />
       <path class="dm-notebook-sketch-line" d="M207 8q0 8-8 8t-8-8q0-8 8-8t8 8ZM199 3l0 5" pathLength="1" style="--dm-sketch-step:6" />
       <path class="dm-notebook-sketch-line dm-notebook-sketch-hatch" d="m204 0 2-2m-15 1-2-2m19 12 3 1m-4 6 2 2" pathLength="1" style="--dm-sketch-step:7" />

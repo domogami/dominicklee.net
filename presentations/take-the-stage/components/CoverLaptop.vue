@@ -2,6 +2,7 @@
 import { inject, onMounted, onUnmounted, ref, watch } from 'vue'
 import { slideVisibleKey } from '../composables/useSlideVisibility'
 import SketchArt from './SketchArt.vue'
+import SketchMotionButton from './SketchMotionButton.vue'
 
 type Tile = readonly [x: number, y: number, width: number, height: number, opacity: number]
 
@@ -86,31 +87,16 @@ watch([visible, motionAllowed, paused], ([active, allowed, stopped], _, onCleanu
     window.clearTimeout(hold)
   })
 }, { flush: 'post' })
-
-function toggleWindows(event: MouseEvent) {
-  paused.value = !paused.value
-  if (event.detail > 0)
-    (event.currentTarget as HTMLButtonElement).blur()
-}
 </script>
 
 <template>
   <div ref="illustration" class="cover-illustration">
     <SketchArt name="mac-workflow" />
-    <button
+    <SketchMotionButton
       v-if="visible && motionAllowed"
+      v-model="paused"
       class="laptop-motion-toggle"
-      type="button"
-      :aria-label="paused ? 'Play window motion' : 'Pause window motion'"
-      :title="paused ? 'Play window motion' : 'Pause window motion'"
-      @click.stop="toggleWindows"
-      @keydown.space.stop
-      @keydown.enter.stop
-    >
-      <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
-        <path v-if="paused" d="M7 4.5 15 10 7 15.5Z" fill="currentColor" />
-        <path v-else d="M7 5v10m6-10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-    </button>
+      motion="window motion"
+    />
   </div>
 </template>
